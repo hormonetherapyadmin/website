@@ -89,6 +89,18 @@ function linkHref(link: LinkField | null | undefined) {
   return link.url || undefined;
 }
 
+/** A visit button only opens a real web address. */
+function webHref(href: string | undefined) {
+  if (!href) return undefined;
+  try {
+    const url = new URL(href);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    return href;
+  } catch {
+    return undefined;
+  }
+}
+
 function isQuizBrand(uid: string): uid is QuizBrand {
   return (QUIZ_BRANDS as readonly string[]).includes(uid);
 }
@@ -101,7 +113,7 @@ export function quizBrandCard(document: QuizBrandSource): QuizBrandCard | null {
 
   const logo = document.data.logo;
   const visit = document.data.visit;
-  const visitHref = linkHref(visit);
+  const visitHref = webHref(linkHref(visit));
 
   const offer = coupon(document.data.code);
   const offerNote = text(document.data.code_note) ?? offer.offerNote;

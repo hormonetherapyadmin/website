@@ -340,9 +340,12 @@ Not composed:
     and returned 404 on the Wix site. They are not invented here.
 
 The live signup form on the trusted-providers page has no slice yet.
-The published page does not include it. The next branch after the
-clinic quiz adds EmailOctopus and imports the existing Wix subscriber
-list. See `docs/PROJECT_PLAN.md`, "Email capture."
+The published page does not include it. The clinic quiz posts an
+optional address to `/api/newsletter`. Skipping that screen shows the
+signup again under the quiz results. That is not a live signup until
+EmailOctopus is configured. The Wix subscriber import is still a
+separate step, and the export type is not confirmed. See
+`docs/PROJECT_PLAN.md`, "Email capture."
 
 `/how-i-review` was not a Wix page. It is a Page, written in her
 voice from how the reviews, the price chart, and the about page

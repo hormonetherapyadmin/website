@@ -22,6 +22,18 @@ export const BRAND_LOGO_HEIGHT = 144;
 
 export const DISCLOSURE_HREF = "/affiliate-disclosures";
 
+/**
+ * Privacy policy. No Page is published here. Wix returned 404, and the
+ * live site still does. The quiz consent line links here anyway.
+ */
+export const PRIVACY_HREF = "/privacy-policy";
+
+/**
+ * The public price chart. The quiz email screen calls this the free
+ * HRT provider comparison guide. There is no separate PDF.
+ */
+export const PRICE_COMPARISON_PATH = "/hrt-price-comparison-chart";
+
 /** Peggy's editorial standards page. A Page, not a separate singleton. */
 export const HOW_I_REVIEW_HREF = "/how-i-review";
 

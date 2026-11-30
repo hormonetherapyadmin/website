@@ -1251,18 +1251,7 @@ interface QuizDocumentData {
   testosterone: prismic.RichTextField;
 
   /**
-   * One product or separate prescriptions field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.prescriptions
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  prescriptions: prismic.RichTextField;
-
-  /**
-   * Video visit question field in *Clinic quiz*
+   * Clinician visit question field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
    * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
@@ -1273,18 +1262,7 @@ interface QuizDocumentData {
   visit: prismic.RichTextField;
 
   /**
-   * Formulation question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.formulation
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  formulation: prismic.RichTextField;
-
-  /**
-   * Peptides and weight-loss question field in *Clinic quiz*
+   * Weight loss and longevity question field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
    * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.

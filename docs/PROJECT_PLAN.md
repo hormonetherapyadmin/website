@@ -1133,15 +1133,22 @@ already set there.
 -   The clinic quiz at `/provider-quiz` sends `quiz_start` when
     someone starts, `quiz_answer` (`question_id`, `answer_id`, `step`)
     for each choice, and `quiz_complete` (`top_provider`, `providers`)
-    when results show. Values are ids, not the wording of the answer,
-    with the question or result place on the end: `budget_1`,
-    `mid_1`. The best match is `joi_1`, and
-    `providers` lists the places, such as `joi_1,midi_2,effecty_3`.
-    A result visit sends `affiliate_click` with `placement`
-    `quiz_result` and `page_type` `quiz`. Question wording is the Clinic
-    quiz singleton. A blank question keeps the built-in wording. Answer
-    choices and weights stay in code. Each result is a published Brand
-    (`provider`) looked up by UID.
+    when results show. The optional email screen sends
+    `quiz_newsletter` (`choice` of `submit` or `skip`, and
+    `has_email` of `yes` or `no`). A skip shows that signup again
+    under the result cards, and a send from there records
+    `quiz_newsletter` the same way. It never sends the address. Values
+    are ids, not the wording of the answer, with the question or
+    result place on the end: `budget_1`, `guided_1`. The best match
+    is `joi_1`, and `providers` lists the places, such as
+    `joi_1,musely_2,effecty_3`. A result visit sends
+    `affiliate_click` with `placement` `quiz_result` and `page_type`
+    `quiz`. The insurance note’s MyMenopauseRx link uses placement
+    `quiz_insurance`. Question wording is the Clinic quiz singleton.
+    A blank question keeps the built-in wording. Answer choices and
+    weights stay in code. Each result is a published Brand
+    (`provider`) looked up by UID. There are five questions and
+    twelve brands. Ties break in the order in `src/lib/quiz.ts`.
 -   Search Console verification before launch.
 
 ### Email capture
@@ -1150,32 +1157,96 @@ Owner direction, 2026-10-12: the site collects email, through
 EmailOctopus, from a signup slice. The slice is not specified or built
 yet. Specify it in `docs/SLICE_MODEL.md` before building it.
 
-Owner decision, 2026-11-23: this is the next work branch after the
-clinic quiz. That branch adds the EmailOctopus signup and brings the
-existing Wix subscriber list into EmailOctopus. The quiz branch does
-not do either. The Wix export source (contacts, email marketing, or
-the form submissions) is still to confirm on that branch.
+The clinic quiz now has the optional email screen from the 28 Nov 2026
+quiz guide. Skip, or a blank address, still reaches the results. A
+filled address is posted to `/api/newsletter`. That route calls
+EmailOctopus. It does not put the address in analytics. The route is
+in the app. The owner set the key and list id locally and on Vercel.
+Local values were checked against the API on 2026-11-30: the list is
+named Audience, and double opt-in is off. The confirmation email and
+the privacy policy page are still missing. Do not treat that button
+as a working signup until those two are done.
 
 What the Wix site did (crawl of the pages sitemap, 2026-10-12):
 
 -   `/copy-of-trusted-providers` has a signup form: "Subscribe to
     receive our FREE Online HRT Price Comparison Chart!"
 -   Every page loads a Wix lightbox titled "Conversion Popup". Its
-    contents have not been checked.
+    contents have not been checked. It is not rebuilt by default.
 
-To decide before the slice is built:
+Setup, in order. Checked 2026-11-30.
 
--   How the form reaches EmailOctopus: their embedded form script, or
-    a server route that calls their API. The API key stays on the
-    server either way and is never sent to the browser.
--   Single or double opt-in, the consent line under the form, and the
-    privacy policy wording.
--   Whether the free price chart stays the reason to sign up, and how
-    it is delivered.
--   Whether the popup comes back. It is not rebuilt by default.
--   The GA4 event for a signup. It sends no email address.
--   Whether the signup is needed on the trusted-providers page, so
-    that page does not lose the form it had on Wix.
+1.  Create one EmailOctopus list for quiz signups. The
+    trusted-providers form uses the same list later. The list id is a
+    UUID. Copy it into `EMAIL_OCTOPUS_LIST_ID`. Done. The connected
+    list is named Audience. Its id is not written in this repo.
+2.  Create an API key at
+    `https://emailoctopus.com/developer/api-keys` (Add key). That page
+    is not in the main dashboard menus. A key labelled legacy, from
+    before API v2, does not authenticate here. Put the new key in
+    `EMAIL_OCTOPUS_API_KEY` on the server only: Vercel Production,
+    Vercel Preview, and local `.env.local`. Put the list id in
+    `EMAIL_OCTOPUS_LIST_ID`. Neither name starts with `NEXT_PUBLIC_`.
+    Do not commit them. The owner set both on 2026-11-30. Local values
+    authenticated against API v2. Vercel was not read from here.
+3.  Use double opt-in. The screen promises recurring promo and price
+    mail, so a new contact stays pending until they confirm. API v2
+    takes `status: "pending"` (lowercase) on
+    `POST https://api.emailoctopus.com/lists/{list_id}/contacts`. The
+    older 1.6 API used `PENDING` in the JSON body with the key. v2
+    sends the key as `Authorization: Bearer {key}`. Turn on the
+    list’s confirmation email before the route goes live: open the
+    list, Consent & customisation, Double opt-in email, and enable
+    it. The list create and update API only accept a name, so this
+    toggle cannot be set from the route. Checked 2026-11-30: Audience
+    has double opt-in off.
+4.  The server route is `POST /api/newsletter`, not the EmailOctopus
+    embed script. The quiz button posts
+    `{ email, source: "provider-quiz" }`. The route calls the contact
+    API above, tags the contact `provider-quiz`, and sends
+    `status: "pending"`. A created pending contact, and a 409 (already
+    on the list), still show the results. Any other failure still
+    shows the results and does not say the person was added. Only a
+    pending create asks them to confirm by email. Choosing skip keeps
+    that choice for the session and shows the same signup under the
+    result cards. Sending from there uses this route again. A failed
+    send leaves the form in place and does not say the person was
+    added. The route does not
+    send a campaign.
+5.  The quiz screen has a consent line under the email field, with a
+    link to `/privacy-policy`. That page does not exist. Wix returned
+    404, and the live site still does. The link 404s until a Page is
+    published at that address. Do not treat the signup as public until
+    that page exists.
+6.  The free HRT provider comparison guide is the existing public page
+    `/hrt-price-comparison-chart`
+    (`https://www.hormonetherapyhub.com/hrt-price-comparison-chart`).
+    There is no separate PDF. The Wix form called this the free online
+    HRT price comparison chart. Put that URL in the list’s
+    confirmation email. The contact API cannot attach it. Until that
+    email includes the link, the promise on the quiz screen is
+    unfulfilled.
+7.  GA4 records `quiz_newsletter` with `choice` (`submit` or `skip`)
+    and `has_email` (`yes` or `no`). The address is not an analytics
+    property. Leave it that way.
+8.  Import the existing Wix subscribers into the same list as a
+    separate step. Not done. The local Wix key can read the blog. A
+    contacts query without an account id returns 403. `WIX_ACCOUNT_ID`
+    in `.env.local` does not own this site
+    (`METASITE_AND_ACCOUNT_MISMATCH`), so email-subscription and
+    form-submission counts could not be read. Confirm the export in
+    the Wix dashboard before importing. Contacts is everyone. Email
+    marketing is people who opted into mail. Form submissions are rows
+    from a form. Import marketing subscribers who consented, not every
+    contact and not raw form rows, unless a form row is itself the
+    consent. EmailOctopus does not send the confirmation email to
+    contacts added by a dashboard import. Do not email that imported
+    list from the quiz route.
+9.  The trusted-providers page still has no signup. That remains a
+    slice, specified in `docs/SLICE_MODEL.md` before it is built. It
+    should post to `/api/newsletter`. Add its source to the allowlist
+    in `src/lib/newsletter.ts` when that slice is built. The route
+    currently accepts only `provider-quiz`.
 
 ### Open questions for the owner
 

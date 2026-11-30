@@ -1,26 +1,30 @@
 /**
- * Clinic match quiz. Questions and weights stay here. Result cards are
- * published Brand documents, loaded by UID in quiz-brands.ts.
+ * Clinic match quiz. Questions, points, and the tie-break stay here.
+ * Result cards are published Brand documents, loaded by UID in
+ * quiz-brands.ts.
  *
- * Two rules are stronger than points:
- * - Skipping labs removes Joi. That clinic requires baseline bloodwork.
- * - Skipping labs and asking for a video visit leaves Midi Health and
- *   MyMenopauseRx as the only results.
+ * Tie-break order is the 28 Nov 2026 quiz guide. It is not the
+ * homepage comparison chart order. A tied score keeps the earlier
+ * brand in this list.
  *
- * Wanting labs adds points to Joi. It does not hide the other clinics.
- * A budget under $50 penalizes Inner Balance. It does not remove it.
+ * There are no hard filters. A brand stays in the ranking even when an
+ * answer gives it zero points.
  */
 
 import { QUIZ_PATH } from "@/lib/site";
 
-/** Same order as the homepage comparison chart. Ties break in this order. */
+/** Earlier brands win an exact score tie. */
 export const QUIZ_BRANDS = [
+  "joi",
+  "musely",
+  "effecty",
+  "ivim",
   "inner-balance",
   "winona",
-  "musely",
   "alloy",
-  "joi",
-  "effecty",
+  "hello-wisp",
+  "hone-health",
+  "thrive-hrt",
   "menorx",
   "midi",
 ] as const;
@@ -28,38 +32,30 @@ export const QUIZ_BRANDS = [
 export type QuizBrand = (typeof QUIZ_BRANDS)[number];
 
 export const QUIZ_RESULT_COUNT = 3;
-/** Budget through extras. */
-export const QUIZ_STEP_COUNT = 7;
 
 export type QuizQuestionId =
-  | "budget"
-  | "labs"
-  | "testosterone"
-  | "prescriptions"
-  | "visit"
-  | "formulation"
-  | "extras";
+  "budget" | "labs" | "testosterone" | "visit" | "extras";
 
 export type QuizAnswers = {
-  budget?: "under-50" | "mid" | "high";
-  labs?: "before" | "skip";
+  budget?: "under-50" | "guided" | "comprehensive";
+  labs?: "symptoms" | "testing";
   testosterone?: "yes" | "maybe" | "no";
-  prescriptions?: "one" | "separate";
-  visit?: "video" | "async";
-  formulation?: "fda" | "compounded";
-  extras?: "glp1" | "peptides" | "both" | "hrt";
+  visit?: "messaging" | "ongoing";
+  extras?: "yes" | "maybe" | "no";
 };
 
 export type QuizOption = {
   id: string;
   label: string;
+  detail?: string;
 };
 
 export type QuizQuestion = {
   id: QuizQuestionId;
-  /** 1–7, in the order the quiz asks them. */
+  /** 1–5, in the order the quiz asks them. */
   step: number;
   prompt: string;
+  /** Line under the prompt. It is not an answer. */
   note?: string;
   options: readonly QuizOption[];
 };
@@ -68,28 +64,44 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
   {
     id: "budget",
     step: 1,
-    prompt: "What is your monthly budget for HRT products and consultations?",
+    prompt: "What is your ideal monthly budget for hormone therapy?",
+    note: "Every matched telehealth provider pairs you with a real medical doctor or clinician licensed in your state.",
     options: [
-      { id: "under-50", label: "Less than $50" },
-      { id: "mid", label: "$50 – $100" },
-      { id: "high", label: "$100 plus" },
+      {
+        id: "under-50",
+        label: "Under $50/month",
+        detail:
+          "Targeted prescriptions with limited text-based support and no monthly membership fee.",
+      },
+      {
+        id: "guided",
+        label: "$50–$199/month",
+        detail:
+          "Guided plan with prescriptions and ongoing text-based doctor messaging. No video or in-person visits.",
+      },
+      {
+        id: "comprehensive",
+        label: "$139–$200+/month",
+        detail:
+          "Comprehensive plan. It may include labs, custom formulations, subscriptions, or ongoing 1:1 video consultations.",
+      },
     ],
   },
   {
     id: "labs",
     step: 2,
     prompt:
-      "Would you like hormone level lab testing done before you speak with a doctor, or do you prefer to save some money, skip the testing, and rely on your symptoms?",
+      "Would you like hormone level lab testing done before you speak with a doctor, or do you prefer to save some money, skip the testing and rely on your symptoms?",
     options: [
       {
-        id: "before",
-        label:
-          "I want comprehensive hormone lab testing done before I speak with a doctor.",
+        id: "symptoms",
+        label: "Symptom-based prescribing",
+        detail: "No lab testing or blood draws required to start.",
       },
       {
-        id: "skip",
-        label:
-          "I prefer to save money, skip the upfront lab testing, and be treated based on my symptoms.",
+        id: "testing",
+        label: "Lab testing before prescribing",
+        detail: "Comprehensive blood or saliva lab testing before prescribing.",
       },
     ],
   },
@@ -97,116 +109,236 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
     id: "testosterone",
     step: 3,
     prompt:
-      "Do you have interest in learning about testosterone for women, and is that something you might want to consider?",
+      "Are you specifically looking for female testosterone therapy to help with low libido, energy, or muscle tone?",
     options: [
       {
         id: "yes",
-        label:
-          "Yes. I’m experiencing low libido, fatigue, or muscle loss and want a provider who prescribes testosterone for women.",
+        label: "Yes",
+        detail: "Testosterone is a top priority for me.",
       },
       {
         id: "maybe",
-        label:
-          "Maybe. I’m curious to learn about it, though estrogen and progesterone are my main focus.",
+        label: "Possibly",
+        detail: "I’m open to it if my clinician or lab results recommend it.",
       },
-      {
-        id: "no",
-        label: "No. I only want standard estrogen and/or progesterone support.",
-      },
-    ],
-  },
-  {
-    id: "prescriptions",
-    step: 4,
-    prompt:
-      "Are you okay with multiple prescriptions, or would you prefer just one product?",
-    options: [
-      {
-        id: "one",
-        label:
-          "Keep it simple. I want just one all-in-one product (a single cream or capsule) rather than multiple prescriptions.",
-      },
-      {
-        id: "separate",
-        label:
-          "I’m completely fine using separate prescriptions (such as an estrogen patch paired with a progesterone pill or testosterone cream).",
-      },
+      { id: "no", label: "No" },
     ],
   },
   {
     id: "visit",
-    step: 5,
-    prompt: "Do you want to meet 1:1 via video with a provider?",
+    step: 4,
+    prompt: "How would you like to interact with your prescribing clinician?",
     options: [
       {
-        id: "video",
-        label:
-          "Yes. Having a live 1:1 consultation with a doctor or nurse practitioner is a must.",
+        id: "messaging",
+        label: "On-your-own-time messaging",
+        detail:
+          "Fast online intake and doctor messaging. No video calls required.",
       },
       {
-        id: "async",
-        label:
-          "No. I prefer an online medical intake form and asynchronous doctor messaging without scheduling video calls.",
-      },
-    ],
-  },
-  {
-    id: "formulation",
-    step: 6,
-    prompt: "What type of formulation makes you feel most comfortable?",
-    options: [
-      {
-        id: "fda",
-        label:
-          "Established, FDA-approved products (patches, gels, oral pills) that have been around for a while.",
-      },
-      {
-        id: "compounded",
-        label:
-          "New-to-market, trending compounded products (custom-blended creams, vaginal systemic formulas, or personalized hormone combinations) that are very popular right now.",
+        id: "ongoing",
+        label: "Ongoing check-ins",
+        detail:
+          "Regular follow-up visits, messaging access, or lab reviews. A recurring subscription or quarterly follow-up visit is required to stay in active care.",
       },
     ],
   },
   {
     id: "extras",
-    step: 7,
+    step: 5,
     prompt:
-      "Do you have interest in peptides (such as Sermorelin or NAD+) or medical weight-loss medications like a GLP-1?",
+      "Are you also interested in GLP-1 weight loss medications or longevity treatments (like NAD+ or peptides)?",
     options: [
       {
-        id: "glp1",
-        label:
-          "Yes. I want a clinic that can prescribe GLP-1 weight-loss medications alongside my hormone therapy.",
+        id: "yes",
+        label: "Yes",
+        detail:
+          "I want access to GLP-1 weight loss or longevity peptides in one place.",
       },
       {
-        id: "peptides",
-        label:
-          "Yes. I’m specifically interested in peptide therapy (like Sermorelin or NAD+) for energy, sleep, recovery, or longevity.",
+        id: "maybe",
+        label: "Maybe",
+        detail: "If I qualify, or if my prescribing clinician recommends it.",
       },
       {
-        id: "both",
-        label:
-          "Both. I want access to GLP-1 weight-loss options and peptides under one roof.",
-      },
-      {
-        id: "hrt",
-        label:
-          "No. I only want standard menopause hormone therapy (estrogen, progesterone, and/or testosterone).",
+        id: "no",
+        label: "No",
+        detail: "I want to focus strictly on hormone balance.",
       },
     ],
   },
 ];
 
+/** Budget through the weight-loss question. */
+export const QUIZ_STEP_COUNT = QUIZ_QUESTIONS.length;
+
 type ScoreMap = Record<QuizBrand, number>;
+
+/**
+ * Points from the 28 Nov 2026 guide, with one change. A missing brand
+ * scores zero for that answer. Question 5’s Yes gave IVIM 38 in the
+ * guide, which put IVIM first on every path. It is 16, so IVIM leads
+ * when the other answers also fit, and a clearer match can finish
+ * ahead. Exact ties still break in QUIZ_BRANDS order.
+ */
+const POINTS: Record<QuizQuestionId, Record<string, Partial<ScoreMap>>> = {
+  budget: {
+    "under-50": { musely: 8 },
+    guided: {
+      "inner-balance": 7,
+      ivim: 6,
+      effecty: 6,
+      winona: 3,
+      alloy: 3,
+      "hello-wisp": 3,
+      "hone-health": 1,
+    },
+    comprehensive: {
+      joi: 7,
+      menorx: 3,
+      "hone-health": 3,
+      midi: 2,
+      "thrive-hrt": 2,
+    },
+  },
+  labs: {
+    symptoms: {
+      "inner-balance": 6,
+      musely: 5,
+      effecty: 4,
+      alloy: 3,
+      winona: 3,
+      "hello-wisp": 3,
+      menorx: 3,
+      midi: 1,
+    },
+    testing: { joi: 9, "hone-health": 3, "thrive-hrt": 3 },
+  },
+  testosterone: {
+    yes: { joi: 10 },
+    maybe: { joi: 6, midi: 2 },
+    no: {
+      musely: 5,
+      "inner-balance": 5,
+      effecty: 3,
+      alloy: 3,
+      winona: 3,
+      "hello-wisp": 3,
+      menorx: 3,
+      "hone-health": 3,
+      "thrive-hrt": 3,
+      ivim: 2,
+    },
+  },
+  visit: {
+    messaging: {
+      musely: 5,
+      "inner-balance": 5,
+      alloy: 5,
+      effecty: 4,
+      winona: 3,
+    },
+    ongoing: {
+      joi: 9,
+      menorx: 6,
+      "hello-wisp": 4,
+      ivim: 4,
+      "hone-health": 4,
+      "thrive-hrt": 4,
+      midi: 3,
+    },
+  },
+  extras: {
+    yes: {
+      ivim: 16,
+      effecty: 7,
+      joi: 6,
+      "hone-health": 4,
+      "thrive-hrt": 4,
+    },
+    maybe: {
+      ivim: 4,
+      joi: 3,
+      effecty: 3,
+      musely: 3,
+      "inner-balance": 3,
+      "hone-health": 2,
+      "thrive-hrt": 2,
+    },
+    no: {
+      musely: 5,
+      "inner-balance": 4,
+      effecty: 3,
+      "hello-wisp": 3,
+      alloy: 3,
+      winona: 3,
+      menorx: 2,
+      midi: 2,
+    },
+  },
+};
+
+/**
+ * How much an answer matters when choosing “Why you matched” bullets.
+ * The order is the tie-break when two weighted scores match.
+ */
+const REASON_WEIGHT: Record<QuizQuestionId, number> = {
+  budget: 1.3,
+  testosterone: 1.25,
+  extras: 1.25,
+  labs: 1.2,
+  visit: 1.15,
+};
+
+const REASON_ORDER: readonly QuizQuestionId[] = [
+  "budget",
+  "testosterone",
+  "extras",
+  "labs",
+  "visit",
+];
+
+const REASON_COPY: Record<string, string> = {
+  "budget:under-50":
+    "Fits your under-$50/month budget with targeted prescriptions and zero ongoing membership fees.",
+  "budget:guided":
+    "Matches your $50–$199/month budget with prescriptions and ongoing text-based messaging from a state-licensed clinician.",
+  "budget:comprehensive":
+    "Aligns with your comprehensive care budget, including custom formulations, labs, or 1:1 video consultations.",
+  "labs:symptoms":
+    "No blood or saliva lab draws required to start. Your clinician prescribes based on your symptom profile.",
+  "labs:testing":
+    "Includes comprehensive baseline lab testing so your provider can calibrate dosages to your exact hormone levels.",
+  "testosterone:yes":
+    "Offers female testosterone therapy options tailored to support energy, libido, and muscle tone.",
+  "testosterone:maybe":
+    "Offers female testosterone therapy options tailored to support energy, libido, and muscle tone.",
+  "testosterone:no":
+    "Focuses on targeted hormone symptom relief without unnecessary testosterone add-ons.",
+  "visit:messaging":
+    "100% online intake and on-your-own-time doctor messaging with no video calls required.",
+  "visit:ongoing":
+    "Provides ongoing clinician check-ins and follow-ups to adjust your plan as your symptoms evolve.",
+  "extras:yes":
+    "Combines hormone therapy with GLP-1 weight loss or longevity peptides under one medical team.",
+  "extras:maybe":
+    "Keeps future weight loss or longevity options open if you qualify or your clinician recommends them later.",
+  "extras:no":
+    "Focuses strictly on hormone balance without weight loss or longevity add-ons.",
+};
 
 function blankScores(): ScoreMap {
   return {
+    joi: 0,
+    musely: 0,
+    effecty: 0,
+    ivim: 0,
     "inner-balance": 0,
     winona: 0,
-    musely: 0,
     alloy: 0,
-    joi: 0,
-    effecty: 0,
+    "hello-wisp": 0,
+    "hone-health": 0,
+    "thrive-hrt": 0,
     menorx: 0,
     midi: 0,
   };
@@ -225,6 +357,10 @@ function isOneOf<T extends string>(
   return options.some((option) => option === value);
 }
 
+function pointsFor(question: QuizQuestionId, answer: string, brand: QuizBrand) {
+  return POINTS[question][answer]?.[brand] ?? 0;
+}
+
 export function quizQuestion(id: QuizQuestionId): QuizQuestion {
   const question = QUIZ_QUESTIONS.find((item) => item.id === id);
   if (!question) throw new Error(`Unknown quiz question: ${id}`);
@@ -238,33 +374,24 @@ export function applyAnswer(
   optionId: string,
 ): QuizAnswers {
   if (question === "budget") {
-    if (!isOneOf(optionId, ["under-50", "mid", "high"] as const))
+    if (!isOneOf(optionId, ["under-50", "guided", "comprehensive"] as const)) {
       return answers;
+    }
     return { ...answers, budget: optionId };
   }
   if (question === "labs") {
-    if (!isOneOf(optionId, ["before", "skip"] as const)) return answers;
+    if (!isOneOf(optionId, ["symptoms", "testing"] as const)) return answers;
     return { ...answers, labs: optionId };
   }
   if (question === "testosterone") {
     if (!isOneOf(optionId, ["yes", "maybe", "no"] as const)) return answers;
     return { ...answers, testosterone: optionId };
   }
-  if (question === "prescriptions") {
-    if (!isOneOf(optionId, ["one", "separate"] as const)) return answers;
-    return { ...answers, prescriptions: optionId };
-  }
   if (question === "visit") {
-    if (!isOneOf(optionId, ["video", "async"] as const)) return answers;
+    if (!isOneOf(optionId, ["messaging", "ongoing"] as const)) return answers;
     return { ...answers, visit: optionId };
   }
-  if (question === "formulation") {
-    if (!isOneOf(optionId, ["fda", "compounded"] as const)) return answers;
-    return { ...answers, formulation: optionId };
-  }
-  if (!isOneOf(optionId, ["glp1", "peptides", "both", "hrt"] as const)) {
-    return answers;
-  }
+  if (!isOneOf(optionId, ["yes", "maybe", "no"] as const)) return answers;
   return { ...answers, extras: optionId };
 }
 
@@ -303,195 +430,57 @@ export function quizProgress(id: QuizQuestionId): QuizProgress {
 
 export function scoreQuiz(answers: QuizAnswers): ScoreMap {
   const scores = blankScores();
-
-  if (answers.budget === "under-50") {
-    add(scores, {
-      musely: 7,
-      winona: -3,
-      alloy: -3,
-      joi: -3,
-      effecty: -3,
-      midi: -3,
-      "inner-balance": -6,
-    });
+  for (const question of QUIZ_QUESTIONS) {
+    const answer = answers[question.id];
+    if (!answer) continue;
+    add(scores, POINTS[question.id][answer] ?? {});
   }
-  if (answers.budget === "mid") {
-    add(scores, { winona: 5, alloy: 5, joi: 5, musely: 1 });
-  }
-  if (answers.budget === "high") {
-    add(scores, { "inner-balance": 6, midi: 2, effecty: 2, joi: 2 });
-  }
-
-  if (answers.labs === "before") add(scores, { joi: 10 });
-  if (answers.labs === "skip") {
-    add(scores, {
-      midi: 3,
-      menorx: 3,
-      alloy: 3,
-      winona: 3,
-      musely: 3,
-      "inner-balance": 3,
-      effecty: 3,
-      joi: -10,
-    });
-  }
-
-  if (answers.testosterone === "yes") {
-    add(scores, {
-      joi: 5,
-      effecty: 5,
-      midi: 5,
-      winona: -5,
-      musely: -5,
-      "inner-balance": -5,
-      alloy: -5,
-      menorx: -5,
-    });
-  }
-  if (answers.testosterone === "maybe") {
-    add(scores, { joi: 2, effecty: 2, midi: 2, menorx: 1, alloy: 1 });
-  }
-  if (answers.testosterone === "no") {
-    add(scores, {
-      winona: 2,
-      musely: 2,
-      "inner-balance": 2,
-      alloy: 2,
-      menorx: 2,
-      midi: 2,
-    });
-  }
-
-  if (answers.prescriptions === "one") {
-    add(scores, {
-      winona: 6,
-      musely: 6,
-      "inner-balance": 6,
-      midi: -3,
-      menorx: -3,
-      alloy: -3,
-      joi: -3,
-      effecty: -3,
-    });
-  }
-  if (answers.prescriptions === "separate") {
-    add(scores, { midi: 3, menorx: 3, alloy: 3, joi: 3, effecty: 3 });
-  }
-
-  if (answers.visit === "video") {
-    add(scores, {
-      midi: 6,
-      menorx: 6,
-      joi: 6,
-      winona: -6,
-      musely: -6,
-      "inner-balance": -6,
-      alloy: -6,
-      effecty: -6,
-    });
-  }
-  if (answers.visit === "async") {
-    add(scores, {
-      alloy: 4,
-      winona: 4,
-      musely: 4,
-      "inner-balance": 4,
-      effecty: 4,
-    });
-  }
-
-  if (answers.formulation === "fda") {
-    add(scores, { midi: 5, menorx: 5, alloy: 5, effecty: 5 });
-  }
-  if (answers.formulation === "compounded") {
-    add(scores, {
-      "inner-balance": 5,
-      musely: 5,
-      winona: 5,
-      joi: 5,
-      effecty: 3,
-    });
-  }
-
-  if (answers.extras === "glp1") {
-    add(scores, {
-      midi: 6,
-      joi: 6,
-      effecty: 6,
-      alloy: 3,
-      winona: -4,
-      musely: -4,
-      "inner-balance": -4,
-      menorx: -4,
-    });
-  }
-  if (answers.extras === "peptides") {
-    add(scores, {
-      joi: 7,
-      effecty: 7,
-      midi: -5,
-      menorx: -5,
-      alloy: -5,
-      winona: -5,
-      musely: -5,
-      "inner-balance": -5,
-    });
-  }
-  if (answers.extras === "both") {
-    add(scores, {
-      joi: 8,
-      effecty: 8,
-      midi: -5,
-      menorx: -5,
-      alloy: -5,
-      winona: -5,
-      musely: -5,
-      "inner-balance": -5,
-    });
-  }
-  if (answers.extras === "hrt") {
-    add(scores, {
-      menorx: 2,
-      winona: 2,
-      musely: 2,
-      "inner-balance": 2,
-      alloy: 2,
-      midi: 2,
-      effecty: 2,
-    });
-  }
-
   return scores;
-}
-
-/** Brands that can be shown. Order is the tie-break order, not the rank. */
-export function eligibleBrands(answers: QuizAnswers): QuizBrand[] {
-  if (answers.labs === "skip" && answers.visit === "video") {
-    return ["midi", "menorx"];
-  }
-  if (answers.labs === "skip") {
-    return QUIZ_BRANDS.filter((brand) => brand !== "joi");
-  }
-  return [...QUIZ_BRANDS];
 }
 
 export function rankBrands(
   answers: QuizAnswers,
 ): { brand: QuizBrand; score: number }[] {
   const scores = scoreQuiz(answers);
-  return eligibleBrands(answers)
-    .map((brand) => ({ brand, score: scores[brand] }))
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        QUIZ_BRANDS.indexOf(a.brand) - QUIZ_BRANDS.indexOf(b.brand),
-    );
+  return QUIZ_BRANDS.map((brand) => ({ brand, score: scores[brand] })).sort(
+    (a, b) =>
+      b.score - a.score ||
+      QUIZ_BRANDS.indexOf(a.brand) - QUIZ_BRANDS.indexOf(b.brand),
+  );
+}
+
+/**
+ * “Why you matched” lines for one brand. Only answers that gave the
+ * brand points are included. The best match asks for 4. A runner-up
+ * asks for 2. Fewer scoring answers show fewer lines.
+ */
+export function matchReasons(
+  answers: QuizAnswers,
+  brand: QuizBrand,
+  limit: number,
+): string[] {
+  const reasons = REASON_ORDER.flatMap((question) => {
+    const answer = answers[question];
+    if (!answer || pointsFor(question, answer, brand) <= 0) return [];
+    const text = REASON_COPY[`${question}:${answer}`];
+    if (!text) return [];
+    return [
+      {
+        text,
+        weight: pointsFor(question, answer, brand) * REASON_WEIGHT[question],
+        order: REASON_ORDER.indexOf(question),
+      },
+    ];
+  });
+  reasons.sort((a, b) => b.weight - a.weight || a.order - b.order);
+  return reasons.slice(0, limit).map((reason) => reason.text);
 }
 
 export function affiliateClickParams(input: {
   provider: string;
   href: string;
   offer?: string;
+  placement?: string;
 }) {
   let linkDomain = "";
   try {
@@ -502,7 +491,7 @@ export function affiliateClickParams(input: {
   return {
     provider: input.provider,
     offer: input.offer ?? "",
-    placement: "quiz_result",
+    placement: input.placement ?? "quiz_result",
     page_type: "quiz",
     page_path: QUIZ_PATH,
     link_domain: linkDomain,
@@ -515,7 +504,7 @@ type Gtag = (
   params: Record<string, string | number>,
 ) => void;
 
-/** `budget_1`, `mid_1`, `joi_2`. The number is the question or result place. */
+/** `budget_1`, `guided_1`, `joi_2`. The number is the question or result place. */
 export function numberedId(id: string, number: number) {
   if (!id) return "";
   return `${id}_${number}`;

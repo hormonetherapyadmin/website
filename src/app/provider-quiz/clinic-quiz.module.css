@@ -32,12 +32,21 @@
   margin-inline: auto;
 }
 
+.introStage {
+  width: 100%;
+}
+
 .panelWide {
   width: min(100%, 72rem);
 }
 
 .intro {
   text-align: center;
+}
+
+.introCopy {
+  width: min(100%, 42rem);
+  margin-inline: auto;
 }
 
 .heading,
@@ -49,6 +58,18 @@
 .heading {
   font-size: clamp(2.1rem, 5vw, 3.15rem);
   line-height: 1.05;
+}
+
+/* Same size as the other quiz headings. Wider than the intro copy so it
+   stays on one line. Narrow phones wrap instead of shrinking the type. */
+.intro .heading {
+  white-space: nowrap;
+}
+
+@media (max-width: 36rem) {
+  .intro .heading {
+    white-space: normal;
+  }
 }
 
 .prompt {
@@ -69,6 +90,12 @@
   margin: 1.1rem 0 0;
   font-size: 1.15rem;
   line-height: 1.6;
+}
+
+.support {
+  margin: 0.85rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
 .privacy {
@@ -191,6 +218,123 @@
   background: var(--color-tint);
 }
 
+.optionLabel {
+  display: block;
+  font-weight: 700;
+}
+
+.optionDetail {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+
+.emailLabel {
+  display: block;
+  margin-top: 1.35rem;
+  font-weight: 700;
+}
+
+.optional {
+  font-weight: 400;
+}
+
+.email {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.85rem 1.15rem;
+  border: 1.5px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.email::placeholder {
+  color: var(--color-text-muted);
+}
+
+.email:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+.formError {
+  margin: 0.65rem 0 0;
+  line-height: 1.45;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.consentMark {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--color-pros-mark);
+}
+
+.consent a {
+  font-weight: 700;
+}
+
+.signupActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.signupActions .primary {
+  margin-top: 0;
+}
+
+.signupRule {
+  width: 100%;
+  margin: 1.15rem 0 1rem;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.signupActions .skip {
+  margin-top: 0;
+  text-align: center;
+}
+
+.primary:disabled,
+.skip:disabled,
+.back:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.skip {
+  display: block;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skip:hover {
+  color: var(--color-cta-hover);
+}
+
 .note {
   margin: 1rem 0 0;
   line-height: 1.5;
@@ -208,14 +352,20 @@
 }
 
 .restart {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-paper);
   color: var(--color-accent);
   font: inherit;
-  font-weight: 700;
+  font-weight: 400;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -273,6 +423,38 @@
   margin: 1.75rem 0 0;
 }
 
+.resultsSignup {
+  padding: 1.35rem 1.4rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+
+.resultsSignup h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  letter-spacing: -0.02em;
+}
+
+.resultsSignup p {
+  margin: 0.55rem 0 0;
+  line-height: 1.5;
+}
+
+.resultsSignup .emailLabel {
+  margin-top: 1rem;
+}
+
+.resultsSignup .primary {
+  margin-top: 1.15rem;
+}
+
+.results > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .alsoLabel {
   margin: 0 0 0.85rem;
   font-size: 0.95rem;
@@ -308,14 +490,17 @@
 }
 
 .cardBest {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
   column-gap: 0;
   align-items: stretch;
-  padding: 1.6rem 1.7rem 1.75rem;
+  margin-top: 1.35rem;
+  padding: 2.85rem 1.7rem 1.75rem;
   border-color: transparent;
   background: var(--color-panel);
   color: var(--color-panel-text);
+  overflow: visible;
 }
 
 .bestCopy,
@@ -372,6 +557,15 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.cardBest .badge {
+  position: absolute;
+  top: 0;
+  left: 1.7rem;
+  z-index: 1;
+  border: 1.5px solid var(--color-panel);
+  transform: translateY(-50%);
 }
 
 .cardHead {
@@ -480,6 +674,7 @@
 }
 
 .codeNote {
+  margin: 0;
   line-height: 1.4;
 }
 
@@ -492,6 +687,154 @@
 
 .links a {
   font-weight: 700;
+}
+
+.whyLabel {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.whyBlock {
+  min-width: 0;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border-radius: 0.85rem;
+  background: var(--color-surface);
+}
+
+.cardBest .whyBlock {
+  background: color-mix(in srgb, var(--color-panel) 62%, black);
+}
+
+.why {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+  line-height: 1.45;
+}
+
+.why li:last-child {
+  margin-bottom: 0;
+}
+
+.whyMark {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.15rem;
+  height: 1lh;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.whyMark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.cardBest .whyMark {
+  color: var(--color-panel-text);
+}
+
+.offerRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.copy {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cardBest .copy {
+  border-color: color-mix(in srgb, var(--color-panel-text) 35%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.autoOffer {
+  width: fit-content;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-tint);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.insurance h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  letter-spacing: -0.02em;
+}
+
+.insurance p {
+  margin: 0.7rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.insurance a,
+.insurance .links a {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.insurance .links {
+  margin-top: 0.85rem;
+}
+
+.resultsRule {
+  width: 100%;
+  margin: 1.75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.resultsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.resultsLinks a {
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.resultsLinks a:hover {
+  color: var(--color-cta-hover);
 }
 
 .actions {
@@ -527,5 +870,9 @@
     border-left: 0;
     border-top: 1px solid
       color-mix(in srgb, var(--color-panel-text) 28%, transparent);
+  }
+
+  .cardBest .primary {
+    white-space: normal;
   }
 }
