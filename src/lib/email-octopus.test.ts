@@ -34,7 +34,7 @@ describe("addNewsletterContact", () => {
 
   it("creates a pending contact and tags the quiz", async () => {
     configured();
-    const fetchImpl = vi.fn(async () =>
+    const fetchImpl = vi.fn<typeof fetch>(async () =>
       jsonResponse(201, {
         email_address: "peggy@example.com",
         status: "pending",
@@ -45,7 +45,10 @@ describe("addNewsletterContact", () => {
       addNewsletterContact(" peggy@example.com ", "provider-quiz", fetchImpl),
     ).resolves.toBe("pending");
 
-    const [url, init] = fetchImpl.mock.calls[0] ?? [];
+    const call = fetchImpl.mock.calls[0];
+    expect(call).toBeDefined();
+    if (!call) return;
+    const [url, init] = call;
     expect(url).toBe(`https://api.emailoctopus.com/lists/${LIST_ID}/contacts`);
     expect(init?.method).toBe("POST");
     const headers = new Headers(init?.headers);
