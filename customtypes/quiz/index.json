@@ -27,25 +27,9 @@
         },
         "type": "StructuredText"
       },
-      "prescriptions": {
-        "config": {
-          "label": "One product or separate prescriptions",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
-          "single": "paragraph"
-        },
-        "type": "StructuredText"
-      },
       "visit": {
         "config": {
-          "label": "Video visit question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
-          "single": "paragraph"
-        },
-        "type": "StructuredText"
-      },
-      "formulation": {
-        "config": {
-          "label": "Formulation question",
+          "label": "Clinician visit question",
           "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },
@@ -53,7 +37,7 @@
       },
       "extras": {
         "config": {
-          "label": "Peptides and weight-loss question",
+          "label": "Weight loss and longevity question",
           "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },

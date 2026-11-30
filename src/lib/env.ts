@@ -24,3 +24,20 @@ export function getPrismicAccessToken(): string | undefined {
   if (!token) return undefined;
   return token;
 }
+
+const LIST_ID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * EmailOctopus v2. Both values stay server-side. A missing or malformed
+ * pair means the signup route cannot add a contact.
+ */
+export function getEmailOctopusConfig(): {
+  apiKey: string;
+  listId: string;
+} | null {
+  const apiKey = process.env.EMAIL_OCTOPUS_API_KEY?.trim();
+  const listId = process.env.EMAIL_OCTOPUS_LIST_ID?.trim();
+  if (!apiKey || !listId || !LIST_ID.test(listId)) return null;
+  return { apiKey, listId };
+}

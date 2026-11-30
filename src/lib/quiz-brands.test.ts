@@ -82,6 +82,27 @@ describe("quizBrandCard", () => {
     });
   });
 
+  it("drops a visit value that is not a web address", () => {
+    expect(
+      quizBrandCard({
+        uid: "hello-wisp",
+        data: {
+          name: "Wisp Hormone Therapy",
+          short_description: null,
+          logo: {},
+          monthly_price: 33,
+          price_note: null,
+          formulation: null,
+          code: null,
+          visit: {
+            link_type: "Web",
+            url: "The menopause mystery ends here",
+          },
+        },
+      }),
+    ).toMatchObject({ uid: "hello-wisp", visitHref: undefined });
+  });
+
   it("drops a document that is not one of the quiz brands", () => {
     expect(
       quizBrandCard({

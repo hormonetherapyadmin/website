@@ -16,9 +16,7 @@ function data(
     budget: empty,
     labs: empty,
     testosterone: empty,
-    prescriptions: empty,
     visit: empty,
-    formulation: empty,
     extras: empty,
     ...overrides,
   };
@@ -53,15 +51,15 @@ describe("questionWording", () => {
     expect(question.prompt).toBe("What can you spend each month?");
     expect(question.options.map((option) => option.id)).toEqual([
       "under-50",
-      "mid",
-      "high",
+      "guided",
+      "comprehensive",
     ]);
-    expect(question.options[0]?.label).toBe("Less than $50");
+    expect(question.options[0]?.label).toBe("Under $50/month");
   });
 
   it("keeps the built-in question when she has not written one", () => {
     expect(questionWording({ prompts: {} }, "budget").prompt).toBe(
-      "What is your monthly budget for HRT products and consultations?",
+      "What is your ideal monthly budget for hormone therapy?",
     );
   });
 });

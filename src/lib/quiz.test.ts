@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   affiliateClickParams,
   applyAnswer,
+  matchReasons,
   nextQuestion,
   previousQuestion,
   quizProgress,
@@ -9,110 +10,168 @@ import {
   scoreQuiz,
   numberedId,
   trackEvent,
+  type QuizAnswers,
 } from "./quiz";
 
-const sharedCreamPath = {
-  prescriptions: "one",
-  visit: "async",
-  formulation: "compounded",
-} as const;
+const budgets = ["under-50", "guided", "comprehensive"] as const;
+const labs = ["symptoms", "testing"] as const;
+const testosterone = ["yes", "maybe", "no"] as const;
+const visits = ["messaging", "ongoing"] as const;
+const extras = ["yes", "maybe", "no"] as const;
+
+function everyPath(visit: (answers: QuizAnswers) => void) {
+  for (const budget of budgets) {
+    for (const lab of labs) {
+      for (const hormone of testosterone) {
+        for (const visitStyle of visits) {
+          for (const extra of extras) {
+            visit({
+              budget,
+              labs: lab,
+              testosterone: hormone,
+              visit: visitStyle,
+              extras: extra,
+            });
+          }
+        }
+      }
+    }
+  }
+}
 
 describe("questions", () => {
-  it("walks budget through extras, seven questions", () => {
+  it("walks budget through the weight-loss question", () => {
     expect(previousQuestion("budget")).toBe("intro");
     expect(nextQuestion("budget")).toBe("labs");
     expect(previousQuestion("labs")).toBe("budget");
+    expect(nextQuestion("visit")).toBe("extras");
     expect(nextQuestion("extras")).toBe("results");
   });
 
-  it("counts budget as question 1 of 7", () => {
+  it("counts budget as question 1 of 5", () => {
     expect(quizProgress("budget")).toEqual({
       step: 1,
-      total: 7,
-      marks: [
-        "current",
-        "upcoming",
-        "upcoming",
-        "upcoming",
-        "upcoming",
-        "upcoming",
-        "upcoming",
-      ],
+      total: 5,
+      marks: ["current", "upcoming", "upcoming", "upcoming", "upcoming"],
     });
-    expect(quizProgress("labs")).toMatchObject({ step: 2, total: 7 });
-    expect(quizProgress("extras")).toMatchObject({ step: 7, total: 7 });
+    expect(quizProgress("labs")).toMatchObject({ step: 2, total: 5 });
+    expect(quizProgress("extras")).toMatchObject({ step: 5, total: 5 });
   });
 
   it("ignores an option that is not on the question", () => {
-    expect(applyAnswer({ budget: "mid" }, "budget", "yes")).toEqual({
-      budget: "mid",
+    expect(applyAnswer({ budget: "guided" }, "budget", "yes")).toEqual({
+      budget: "guided",
     });
   });
 });
 
 describe("scoreQuiz", () => {
-  it("scores a mid budget without an insurance bonus", () => {
-    const scores = scoreQuiz({ budget: "mid" });
-    expect(scores.winona).toBe(5);
-    expect(scores.alloy).toBe(5);
-    expect(scores.joi).toBe(5);
-    expect(scores.musely).toBe(1);
-    expect(scores.menorx).toBe(0);
+  it("scores the guide’s points for one answer", () => {
+    const scores = scoreQuiz({ budget: "under-50" });
+    expect(scores.musely).toBe(8);
+    expect(scores.joi).toBe(0);
+    expect(scores.ivim).toBe(0);
   });
 
-  it("lets budget separate Musely and Inner Balance", () => {
-    const low = scoreQuiz({ ...sharedCreamPath, budget: "under-50" });
-    const high = scoreQuiz({ ...sharedCreamPath, budget: "high" });
-    expect(low.musely).toBeGreaterThan(low["inner-balance"]);
-    expect(high["inner-balance"]).toBeGreaterThan(high.musely);
-  });
-
-  it("removes Joi when labs are skipped", () => {
-    const ranked = rankBrands({
-      labs: "skip",
-      testosterone: "yes",
-      visit: "async",
-      extras: "both",
-    });
-    expect(ranked.map((item) => item.brand)).not.toContain("joi");
-  });
-
-  it("keeps Joi in the running when labs come first", () => {
-    const ranked = rankBrands({
-      budget: "high",
-      labs: "before",
-      testosterone: "yes",
-      prescriptions: "separate",
-      visit: "video",
-      formulation: "compounded",
-      extras: "both",
-    });
-    expect(ranked[0]?.brand).toBe("joi");
-    expect(ranked.map((item) => item.brand)).toContain("midi");
-  });
-
-  it("limits a video visit without labs to Midi and MyMenopauseRx", () => {
+  it("keeps every brand in the ranking", () => {
     const ranked = rankBrands({
       budget: "under-50",
-      labs: "skip",
+      labs: "symptoms",
       testosterone: "no",
-      prescriptions: "one",
-      visit: "video",
-      formulation: "compounded",
-      extras: "hrt",
+      visit: "messaging",
+      extras: "no",
     });
-    expect(ranked.map((item) => item.brand)).toEqual(["menorx", "midi"]);
+    expect(ranked).toHaveLength(12);
+    expect(ranked.map((item) => item.brand)).toContain("joi");
+    expect(ranked[0]?.brand).toBe("musely");
+  });
+
+  it("gives IVIM a GLP-1 lead that a clearer match can beat", () => {
+    expect(scoreQuiz({ extras: "yes" }).ivim).toBe(16);
     expect(
-      scoreQuiz({
-        budget: "under-50",
-        labs: "skip",
+      rankBrands({
+        budget: "guided",
+        labs: "symptoms",
         testosterone: "no",
-        prescriptions: "one",
-        visit: "video",
-        formulation: "compounded",
-        extras: "hrt",
-      }).musely,
-    ).toBeGreaterThan(ranked[0]?.score ?? 0);
+        visit: "ongoing",
+        extras: "yes",
+      })[0]?.brand,
+    ).toBe("ivim");
+
+    const messaging = rankBrands({
+      budget: "guided",
+      labs: "symptoms",
+      testosterone: "no",
+      visit: "messaging",
+      extras: "yes",
+    });
+    expect(messaging[0]?.brand).toBe("effecty");
+    expect(messaging[1]?.brand).toBe("ivim");
+    expect(messaging[0]?.score).toBe(messaging[1]?.score);
+
+    expect(
+      rankBrands({
+        budget: "comprehensive",
+        labs: "testing",
+        testosterone: "yes",
+        visit: "ongoing",
+        extras: "yes",
+      })[0]?.brand,
+    ).toBe("joi");
+
+    const cheap = rankBrands({
+      budget: "under-50",
+      labs: "symptoms",
+      testosterone: "no",
+      visit: "messaging",
+      extras: "yes",
+    });
+    expect(cheap[0]?.brand).toBe("musely");
+    expect(cheap.slice(0, 3).map((item) => item.brand)).toContain("ivim");
+  });
+
+  it("breaks an exact tie in the guide’s brand order", () => {
+    const ranked = rankBrands({});
+    expect(ranked.every((item) => item.score === 0)).toBe(true);
+    expect(ranked[0]?.brand).toBe("joi");
+    expect(ranked[1]?.brand).toBe("musely");
+    expect(ranked.at(-1)?.brand).toBe("midi");
+  });
+
+  it("keeps Midi out of the top three on every path", () => {
+    let max = 0;
+    everyPath((answers) => {
+      max = Math.max(max, scoreQuiz(answers).midi);
+      const top = rankBrands(answers)
+        .slice(0, 3)
+        .map((item) => item.brand);
+      expect(top).not.toContain("midi");
+    });
+    expect(max).toBe(10);
+  });
+});
+
+describe("matchReasons", () => {
+  const answers: QuizAnswers = {
+    budget: "under-50",
+    labs: "symptoms",
+    testosterone: "no",
+    visit: "messaging",
+    extras: "no",
+  };
+
+  it("orders a brand’s reasons by points times importance", () => {
+    expect(matchReasons(answers, "musely", 4)).toEqual([
+      "Fits your under-$50/month budget with targeted prescriptions and zero ongoing membership fees.",
+      "Focuses on targeted hormone symptom relief without unnecessary testosterone add-ons.",
+      "Focuses strictly on hormone balance without weight loss or longevity add-ons.",
+      "No blood or saliva lab draws required to start. Your clinician prescribes based on your symptom profile.",
+    ]);
+    expect(matchReasons(answers, "musely", 2)).toHaveLength(2);
+  });
+
+  it("skips an answer that gave the brand no points", () => {
+    expect(matchReasons({ budget: "under-50" }, "joi", 4)).toEqual([]);
   });
 });
 
@@ -136,7 +195,7 @@ describe("events", () => {
 
   it("puts the question or result place on an analytics id", () => {
     expect(numberedId("budget", 1)).toBe("budget_1");
-    expect(numberedId("mid", 1)).toBe("mid_1");
+    expect(numberedId("guided", 1)).toBe("guided_1");
     expect(numberedId("joi", 2)).toBe("joi_2");
     expect(numberedId("", 1)).toBe("");
   });

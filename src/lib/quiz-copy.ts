@@ -21,9 +21,7 @@ const QUESTION_FIELDS: readonly QuizQuestionId[] = [
   "budget",
   "labs",
   "testosterone",
-  "prescriptions",
   "visit",
-  "formulation",
   "extras",
 ];
 

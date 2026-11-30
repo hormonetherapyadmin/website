@@ -134,10 +134,17 @@ field has no custom type. This strip is not that notice.
 
 Singleton, `customtypes/quiz`. No public URL. The page is the app route
 `/provider-quiz`. `/find-your-clinic` redirects there. The page heading is `QUIZ_TITLE` in
-`src/lib/site.ts`. Peggy can reword each of the seven questions. A
+`src/lib/site.ts`. Peggy can reword each of the five questions. A
 blank field keeps the wording shipped with the site. The answer
 choices and the points stay in code. She
-cannot add, remove, or reorder questions here.
+cannot add, remove, or reorder questions here. After the fifth
+question, an optional email screen offers coupon and price updates.
+Leaving it blank, or choosing skip, still shows the results. A skip
+also shows the same signup again under the result cards. A filled
+address posts to `/api/newsletter`, which adds a pending EmailOctopus
+contact when the server has the list and key. The button is not a live
+signup until that setup is finished. See `docs/PROJECT_PLAN.md`,
+"Email capture."
 
 ### Homepage
 
@@ -254,11 +261,18 @@ it. The portrait and the title are fixed. The same box is the Ribbon
 Tip variation on a page.
 
 The clinic quiz at `/provider-quiz` reads each result from a Brand
-by UID (`inner-balance`, `winona`, `musely`, `alloy`, `joi`,
-`effecty`, `menorx`, `midi`) and shows that document’s name, short
-description, price, page, review, and affiliate link. A brand with no
-published document is left off the results. The question wording is
-the Clinic quiz singleton. Answer choices and scores stay in code.
+by UID. The tie-break order, which is also the order a missing card
+is skipped in, is `joi`, `musely`, `effecty`, `ivim`,
+`inner-balance`, `winona`, `alloy`, `hello-wisp`, `hone-health`,
+`thrive-hrt`, `menorx`, `midi`. That order is the 28 Nov 2026 quiz
+guide. It is not the homepage comparison chart. A result shows the
+brand’s name, logo, price, page, review, and affiliate link, plus
+“Why you matched” lines computed from the answers. The coupon is the
+brand’s code. Winona has no code, so the quiz shows a badge that the
+discount is applied by the link. A brand with no published document
+is left off the results, and the next published brand fills that
+place. The question wording is the Clinic quiz singleton. Answer
+choices and scores stay in code.
 
 ### Provider Review
 
@@ -472,8 +486,8 @@ specified yet. Candidates:
 -   Editorial Callout
 -   Affiliate CTA
 -   Offer Callout
--   Email signup (next branch after the clinic quiz: EmailOctopus, plus
-    the Wix subscriber import. Not specified yet. See
+-   Email signup (EmailOctopus. The quiz posts to `/api/newsletter`.
+    The trusted-providers slice is not specified yet. See
     `docs/PROJECT_PLAN.md` section 24, "Email capture")
 -   Related Articles
 -   Sources / References
