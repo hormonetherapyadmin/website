@@ -1,22 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { addressWithoutEditFlag } from "@/lib/edit-page";
 import styles from "./edit-page.module.css";
 
 const STORAGE_KEY = "hth-edit";
+const listeners = new Set<() => void>();
 
-function rememberEditFlag(flag: string | null) {
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function storedEditFlag() {
   try {
-    if (flag === "1") sessionStorage.setItem(STORAGE_KEY, "1");
-    if (flag === "0") sessionStorage.removeItem(STORAGE_KEY);
-    if (flag === "1") return true;
-    if (flag === "0") return false;
     return sessionStorage.getItem(STORAGE_KEY) === "1";
   } catch {
-    return flag === "1";
+    return false;
   }
+}
+
+function writeEditFlag(on: boolean) {
+  try {
+    if (on) sessionStorage.setItem(STORAGE_KEY, "1");
+    else sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Private browsing can block storage. The flag in the address still counts.
+  }
+  for (const listener of listeners) listener();
 }
 
 /**
@@ -28,32 +40,22 @@ export function EditPage() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [href, setHref] = useState<string | null>(null);
-  const [shownPath, setShownPath] = useState<string | null>(null);
+  const flag = searchParams.get("edit");
+  const stored = useSyncExternalStore(subscribe, storedEditFlag, () => false);
+  const hidden =
+    pathname.startsWith("/mockup") || pathname.startsWith("/slice-simulator");
+  const on = !hidden && flag !== "0" && (flag === "1" || stored);
+  const [link, setLink] = useState<{ path: string; href: string } | null>(null);
 
   useEffect(() => {
-    if (
-      pathname.startsWith("/mockup") ||
-      pathname.startsWith("/slice-simulator")
-    ) {
-      setHref(null);
-      return;
-    }
+    if (flag !== "1" && flag !== "0") return;
+    writeEditFlag(flag === "1");
+    const next = addressWithoutEditFlag(pathname, searchParams.toString());
+    if (next) router.replace(next, { scroll: false });
+  }, [flag, pathname, router, searchParams]);
 
-    const flag = searchParams.get("edit");
-    if (flag === "1" || flag === "0") {
-      rememberEditFlag(flag);
-      const next = addressWithoutEditFlag(pathname, searchParams.toString());
-      if (next) router.replace(next, { scroll: false });
-      if (flag === "0") setHref(null);
-      return;
-    }
-
-    const on = rememberEditFlag(null);
-    if (!on) {
-      setHref(null);
-      return;
-    }
+  useEffect(() => {
+    if (!on) return;
 
     const controller = new AbortController();
     fetch(`/api/edit?path=${encodeURIComponent(pathname)}`, {
@@ -65,22 +67,21 @@ export function EditPage() {
         if (!body || typeof body !== "object" || !("href" in body)) return null;
         return typeof body.href === "string" ? body.href : null;
       })
-      .then((next) => {
-        if (controller.signal.aborted) return;
-        setHref(next);
-        setShownPath(pathname);
+      .then((href) => {
+        if (controller.signal.aborted || !href) return;
+        setLink({ path: pathname, href });
       })
       .catch(() => {});
 
     return () => controller.abort();
-  }, [pathname, router, searchParams]);
+  }, [on, pathname]);
 
-  if (!href || shownPath !== pathname) return null;
+  if (!on || link?.path !== pathname) return null;
 
   return (
     <a
       className={styles.link}
-      href={href}
+      href={link.href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Edit this page (opens in a new tab)"
