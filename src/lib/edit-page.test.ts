@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { editTarget, prismicEditorHref } from "./edit-page";
+import {
+  addressWithoutEditFlag,
+  editTarget,
+  prismicEditorHref,
+} from "./edit-page";
 import { repositoryName } from "@/prismicio";
 
 describe("edit target", () => {
@@ -34,6 +38,17 @@ describe("edit target", () => {
     expect(editTarget("/mockup/about")).toBeNull();
     expect(editTarget("https://example.com")).toBeNull();
     expect(editTarget(null)).toBeNull();
+  });
+});
+
+describe("edit flag in the address", () => {
+  it("drops edit and keeps any other query", () => {
+    expect(addressWithoutEditFlag("/", "?edit=1")).toBe("/");
+    expect(addressWithoutEditFlag("/post/alloy-review", "edit=1")).toBe(
+      "/post/alloy-review",
+    );
+    expect(addressWithoutEditFlag("/", "page=2&edit=1")).toBe("/?page=2");
+    expect(addressWithoutEditFlag("/", "page=2")).toBeNull();
   });
 });
 

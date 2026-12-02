@@ -999,8 +999,10 @@ already set there.
     Previews screen still listed only that Development preview.
     Commands are in `docs/MIGRATION_RUNBOOK.md`.
 -   `?edit=1` on a public page shows an Edit button for that browser
-    tab. It opens the Homepage, Page, Post, or clinic quiz document
-    for the current address in the Page Builder. `?edit=0` hides it.
+    tab, then the address drops `edit` so the bar shows the normal
+    URL. It opens the Homepage, Page, Post, or clinic quiz document
+    for the current address in the Page Builder. `?edit=0` hides it
+    and drops the flag the same way.
     Pages the app owns, such as search, do not get a button. The site
     cannot see a Prismic login. The Page Builder asks her to sign in.
     The flag is not part of the canonical URL.

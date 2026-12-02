@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { addressWithoutEditFlag } from "@/lib/edit-page";
 import styles from "./edit-page.module.css";
 
 const STORAGE_KEY = "hth-edit";
@@ -20,11 +21,12 @@ function rememberEditFlag(flag: string | null) {
 
 /**
  * Edit button for the page Peggy is on. `?edit=1` turns it on for this
- * browser tab, and `?edit=0` turns it off. The Page Builder asks her to
- * sign in. This site cannot see that login.
+ * browser tab, then the address drops that flag. `?edit=0` turns it
+ * off and drops the flag too. The Page Builder asks her to sign in.
  */
 export function EditPage() {
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [href, setHref] = useState<string | null>(null);
   const [shownPath, setShownPath] = useState<string | null>(null);
@@ -38,7 +40,16 @@ export function EditPage() {
       return;
     }
 
-    const on = rememberEditFlag(searchParams.get("edit"));
+    const flag = searchParams.get("edit");
+    if (flag === "1" || flag === "0") {
+      rememberEditFlag(flag);
+      const next = addressWithoutEditFlag(pathname, searchParams.toString());
+      if (next) router.replace(next, { scroll: false });
+      if (flag === "0") setHref(null);
+      return;
+    }
+
+    const on = rememberEditFlag(null);
     if (!on) {
       setHref(null);
       return;
@@ -62,7 +73,7 @@ export function EditPage() {
       .catch(() => {});
 
     return () => controller.abort();
-  }, [pathname, searchParams]);
+  }, [pathname, router, searchParams]);
 
   if (!href || shownPath !== pathname) return null;
 

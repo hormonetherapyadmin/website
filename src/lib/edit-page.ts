@@ -27,6 +27,18 @@ export function editTarget(path: string | null | undefined): EditTarget | null {
   return { kind: "uid", type: "page", uid };
 }
 
+/**
+ * The same address with `edit` removed. Other query parameters stay.
+ * Returns null when `edit` is not present.
+ */
+export function addressWithoutEditFlag(pathname: string, search: string) {
+  const params = new URLSearchParams(search);
+  if (!params.has("edit")) return null;
+  params.delete("edit");
+  const query = params.toString();
+  return query ? `${pathname}?${query}` : pathname;
+}
+
 /** Page Builder address for one document. The id is the Prismic document id. */
 export function prismicEditorHref(documentId: string) {
   return `https://${repositoryName}.prismic.io/builder/pages/${documentId}`;
