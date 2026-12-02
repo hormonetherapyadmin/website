@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Besley } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { PrismicPreview } from "@prismicio/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { EditPage } from "@/components/edit-page";
 import { isGoogleAnalyticsEnabled } from "@/lib/env";
 import { GA_MEASUREMENT_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import { repositoryName } from "@/prismicio";
@@ -41,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <main id="main">{children}</main>
         <SpeedInsights />
+        <Suspense fallback={null}>
+          <EditPage />
+        </Suspense>
         <PrismicPreview repositoryName={repositoryName} />
       </body>
       {isGoogleAnalyticsEnabled() ? (

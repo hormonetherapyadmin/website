@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.prismic.io",
       },
+      // Prismic image fields can store an Unsplash URL. next/image
+      // throws at render time if the host is missing here.
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
 
