@@ -998,6 +998,12 @@ already set there.
     machine's dev server is running. On 2026-11-12 the Prismic
     Previews screen still listed only that Development preview.
     Commands are in `docs/MIGRATION_RUNBOOK.md`.
+-   `?edit=1` on a public page shows an Edit button for that browser
+    tab. It opens the Homepage, Page, Post, or clinic quiz document
+    for the current address in the Page Builder. `?edit=0` hides it.
+    Pages the app owns, such as search, do not get a button. The site
+    cannot see a Prismic login. The Page Builder asks her to sign in.
+    The flag is not part of the canonical URL.
 
 ### URLs
 
@@ -1078,7 +1084,10 @@ already set there.
     new tab. The player is `youtube-nocookie.com` and loads only after
     the click, so YouTube gets no request on page load.
 -   Images through Prismic's image CDN (`PrismicNextImage`) with
-    explicit dimensions.
+    explicit dimensions. `next/image` also allows
+    `images.unsplash.com` (`next.config.ts`), because a Prismic image
+    field can store an Unsplash URL. An unlisted host throws while
+    the page renders.
 -   Figtree (body) and Besley (headings) are the site fonts. They are
     self-hosted through `next/font`.
 -   Post cards, the related-posts row, and the build-time list of post
