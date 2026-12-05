@@ -18,6 +18,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import Image from "next/image";
+import { sameOriginPrismicIcon } from "@/lib/prismic-media";
 import Link from "next/link";
 import {
   useCallback,
@@ -182,7 +183,7 @@ function LinkMark({ link }: { link: NavLink }) {
 
 function iconMask(url: string): CSSProperties {
   return {
-    "--nav-icon": `url("${url.replaceAll('"', "")}")`,
+    "--nav-icon": `url("${sameOriginPrismicIcon(url).replaceAll('"', "")}")`,
   } as CSSProperties;
 }
 

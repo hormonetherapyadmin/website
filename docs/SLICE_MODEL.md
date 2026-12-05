@@ -1042,9 +1042,10 @@ Choosing a tab filters the grid in place. The address becomes
 `?category=` (All drops it) without loading the page again, and the
 window stays where it is. The cards fade in. A shared or refreshed
 address still opens on that category.
-Page addresses are `/blog` and `/blog/page/N`. The category tabs do not
-get their own public URL until the indexing decision in
-`docs/SEO_AEO_GEO.md`.
+Page addresses are `/blog` and `/blog?page=N`. Wix `/blog/page/N`
+redirects to `/blog`. The category tabs do not get their own public
+URL. Wix `/blog/categories/…` redirects to `/blog`. See
+`docs/MIGRATION_RUNBOOK.md`.
 
 A post's Keep reading uses the row variation and three posts. Those
 posts are the newest in the same category, then the newest in any
@@ -1054,7 +1055,8 @@ The card reads these fields from a Post. Minutes to read is calculated
 from the story. The subtitle on a card is at most three lines, on every
 variation, including the large homepage card and the featured card. A
 longer subtitle ends in an ellipsis. The post page still shows the full
-subtitle under the title.
+subtitle under the title, including bold, italic, a link, and
+superscript. A card uses the words only.
 
 Every card image is one frame. Peggy can upload any shape. The picture
 is centered in that frame and the rest is clipped. The homepage lead
@@ -1445,11 +1447,11 @@ uses the tightened labels in `docs/CONTENT_MODEL.md`.
 `scripts/set-post-categories.mts` wrote those labels onto the 142
 posts already in Prismic. On that same day the Wix label
 "My Experience &  Results" was corrected to "My Experience & Results".
-Its public path stayed `/blog/categories/patient-experience-results`.
+Its public path on Wix stayed `/blog/categories/patient-experience-results`.
 The formulations category path changed from
 `/blog/categories/comparisons-1-1` to
-`/blog/categories/formulations-dosages`. The old path returns 404 and
-still needs a redirect.
+`/blog/categories/formulations-dosages`. Every `/blog/categories/…`
+address redirects to `/blog`.
 
 Every post has a cover image. One of the 142 excerpts
 matches its meta description, so those stay separate fields. Tags are
@@ -1502,6 +1504,11 @@ are empty. Hide the clinics sidebar when the story names no clinic. The
 personal-note label "Personal review note" is part of the layout. The
 field is the sentence.
 
+Subtitle is one paragraph, the same heading rich text as Title,
+Caption, and Personal note: bold, italic, a link, and superscript.
+Those marks show under the title. Cards, search, the feed summary, and
+the meta description use the words only.
+
 Image help: "Describe the photo. This is the text a screen reader
 reads." Caption help: "The line under the photo. It can include a
 link."
@@ -1515,8 +1522,8 @@ Minutes to read is not a field. The build counts the words in the
 story, at 250 words a minute, and rounds to the nearest minute. A
 story with any words is at least one minute. A clinic token,
 `{{photos}}`, and `{{photo-text}}` are not counted. Wix tags are the document tags at the top of the post, not a
-group on this type. Public `/blog/tags/…` addresses still need a
-disposition in the URL manifest.
+group on this type. Public `/blog/tags/…` addresses redirect. The
+list is in `docs/MIGRATION_RUNBOOK.md`.
 
 ### Story
 
@@ -1715,7 +1722,8 @@ same way the homepage path is `/`. It does not use URL section.
 
 The post grid, the category filter, and the page numbers are not
 fields. The grid is every Post, newest first. The first post is the
-large card. Page addresses stay `/blog` and `/blog/page/N`. Each post
+large card. Page addresses stay `/blog` and `/blog?page=N`. Wix
+`/blog/page/N` redirects to `/blog`. Each post
 is `/post/<uid>`.
 
 Use the SEO tab for the meta title, meta description, and social

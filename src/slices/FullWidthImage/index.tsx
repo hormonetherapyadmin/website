@@ -1,5 +1,5 @@
 import { isFilled, type ImageField, type SelectField } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import Image from "next/image";
 import {
   SliceSection,
@@ -60,7 +60,7 @@ function Photo({ field, sizes }: { field: ImageField; sizes: string }) {
   }
 
   return (
-    <PrismicNextImage
+    <PrismicImage
       field={field}
       fallbackAlt=""
       sizes={sizes}

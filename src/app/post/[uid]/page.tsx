@@ -6,7 +6,8 @@ import {
   type LinkField,
   type RichTextField,
 } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import { PrismicRichText } from "@prismicio/react";
 import { Calendar01Icon, Timer01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -17,6 +18,7 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { storyClinicUids } from "@/components/content-blocks";
 import { JsonLd } from "@/components/json-ld";
+import { RichText } from "@/components/rich-text";
 import {
   PostSources,
   PostStory,
@@ -378,7 +380,12 @@ export default async function PostPage(props: PageProps<"/post/[uid]">) {
               </span>
             </p>
             <h1 className={styles.title}>{title}</h1>
-            {dek ? <p className={styles.dek}>{dek}</p> : null}
+            <RichText
+              field={post.data.sub_title}
+              as="p"
+              unstyled
+              className={styles.dek}
+            />
             <div className={styles.byline}>
               {isPeggy ? (
                 <Link href="/about" className={styles.bylineAuthor}>
@@ -402,7 +409,7 @@ export default async function PostPage(props: PageProps<"/post/[uid]">) {
           {isFilled.image(post.data.image) ? (
             <figure className={styles.heroFigure}>
               <div className={`${styles.heroImage} ${styles.heroCover}`}>
-                <PrismicNextImage
+                <PrismicImage
                   field={post.data.image}
                   fill
                   fallbackAlt=""
@@ -699,7 +706,7 @@ function AuthorPhoto({
 }) {
   if (profile && isFilled.image(profile)) {
     return (
-      <PrismicNextImage
+      <PrismicImage
         field={profile}
         fallbackAlt=""
         width={size}

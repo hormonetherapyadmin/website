@@ -16,9 +16,11 @@ objective is preservation; optimization follows.
 -   Internal links should point directly to final canonical URLs.
 -   Canonical host is `https://www.hormonetherapyhub.com`; the apex
     domain 301-redirects to it. No trailing slashes.
--   Wix system URLs (`/blog`, `/blog-feed.xml`, `/sitemap.xml` and
-    its sub-sitemaps, any `/blog/categories/…`, `/blog/page/N`, or
-    tag URLs found by the crawl) need a disposition like any other URL.
+-   Wix system URLs (`/blog`, `/blog-feed.xml`, and `/sitemap.xml`)
+    stay at those addresses. `/pages-sitemap.xml`,
+    `/blog-posts-sitemap.xml`, and `/blog-categories-sitemap.xml`
+    redirect to `/sitemap.xml`. `/blog/tags/…`, `/blog/categories/…`,
+    and `/blog/page/N` redirect as listed in `docs/MIGRATION_RUNBOOK.md`.
 
 ## Indexing Control
 
@@ -232,7 +234,8 @@ Prioritize:
 -   optimized images
 -   stable layouts
 -   efficient fonts
--   minimal third-party scripts (GA and Vercel Speed Insights; see
+-   minimal third-party scripts on public pages (GA and Vercel Speed
+    Insights; the Prismic toolbar is draft-mode only; see
     `docs/PROJECT_PLAN.md` section 24)
 
 ## Launch Monitoring

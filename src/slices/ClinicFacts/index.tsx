@@ -15,7 +15,7 @@ import {
   type ImageField,
   type LinkField,
 } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import Image from "next/image";
 import type { BrandKind } from "@/components/content-blocks";
 import {
@@ -132,7 +132,7 @@ function Photo({ field }: { field: ImageField }) {
   }
 
   return (
-    <PrismicNextImage
+    <PrismicImage
       field={field}
       fallbackAlt=""
       sizes={PHOTO_SIZES}
