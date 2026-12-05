@@ -6,8 +6,9 @@ import {
   type LinkField,
   type RichTextField,
 } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
 import Image from "next/image";
+import { PrismicImage } from "@/components/prismic-image";
 import { RichText } from "@/components/rich-text";
 import {
   SliceSection,
@@ -183,7 +184,7 @@ function Media({
   }
 
   return fill ? (
-    <PrismicNextImage
+    <PrismicImage
       field={field}
       fallbackAlt=""
       fill
@@ -191,7 +192,7 @@ function Media({
       className={className}
     />
   ) : (
-    <PrismicNextImage
+    <PrismicImage
       field={field}
       fallbackAlt=""
       sizes={sizes}

@@ -447,6 +447,66 @@ is not in the Wix export to `/blog`, and lists it in the report.
 | `/post/hormone-replacement-therapy-cost` | 1 post |
 | `/post/shopping-for-online-hormone-replacement-therapy-hrt` | 1 post |
 
+### Wix tag archives
+
+`/blog/tags/…` was a Wix tag page. Tags are not pages here. On
+2026-12-05 the Wix tags API still listed 105 tags, and Google was
+showing those addresses as 404s. The app redirects them. They are not
+rows on the Redirect document, because one pattern covers the rest
+and it has to ship with the deploy. `src/lib/tag-redirects.ts` is the
+list. A Redirect row with the same From path wins.
+
+A tag whose slug is a live page goes to that page. A tag whose only
+post uses that slug in its address goes to that post. Two sleep tags
+have one post each, the Musely sleep-cream review, and the slug
+splits that name with an extra word, so they go to that review too.
+Every other `/blog/tags/…` address, including `/blog/tags` itself,
+goes to `/blog`.
+
+| From | To | Reason |
+| --- | --- | --- |
+| `/blog/tags/bodymatched` | `/post/inner-balance-bodymatched-review-does-finasteride-reduce-facial-hair` | The only post, and the post address contains the tag slug |
+| `/blog/tags/eye-serum` | `/post/musely-eye-serum-review-can-it-fix-menopausal-dark-circles-wrinkles` | The only post, and the post address contains the tag slug |
+| `/blog/tags/fountain-hrt` | `/post/fountain-hrt-vs-winona-vs-midi-health` | The only post, and the post address contains the tag slug |
+| `/blog/tags/inner-balance` | `/inner-balance` | The tag slug is the page |
+| `/blog/tags/ivim` | `/post/ivim-review-hrt-glp-1-menopause-weight-gain` | The only post, and the post address contains the tag slug |
+| `/blog/tags/menopause-sleep` | `/post/musely-sleep-well-cream-review-ingredients-fix-menopause-sleep` | The only post, and the post address contains the tag slug |
+| `/blog/tags/musely` | `/musely` | The tag slug is the page |
+| `/blog/tags/musely-sleep-cream` | `/post/musely-sleep-well-cream-review-ingredients-fix-menopause-sleep` | The only post is the Musely sleep-cream review |
+| `/blog/tags/mymenopauserx` | `/mymenopauserx` | The tag slug is the page |
+| `/blog/tags/perimenopause-sleep` | `/post/musely-sleep-well-cream-review-ingredients-fix-menopause-sleep` | The only post is the Musely sleep-cream review |
+| `/blog/tags/proov` | `/post/beyond-standard-blood-work-using-proov-and-mira-tests-for-insights-into-perimenopause` | The only post, and the post address contains the tag slug |
+| `/blog/tags/sleep` | `/sleep` | The tag slug is the page |
+| `/blog/tags/:slug*` | `/blog` | Every other tag archive |
+
+Each destination was a 200 on the live site on 2026-12-05. None of
+them is itself a redirect. Next.js serves a permanent redirect as
+308, the same status the quiz and the Redirect document already use.
+
+### Wix category archives and numbered blog pages
+
+`/blog/categories/…` and `/blog/page/N` were Wix lists. They redirect
+to `/blog`, including `/blog/categories` and `/blog/page` with nothing
+after them. `/blog/page/2` goes to `/blog`, not to `/blog?page=2`.
+The blog's own later pages are `/blog?page=N`. A category filter is
+`?category=` on `/blog`.
+
+| From | To | Reason |
+| --- | --- | --- |
+| `/blog/categories/:slug*` | `/blog` | Wix category archive |
+| `/blog/page/:page*` | `/blog` | Wix numbered blog page |
+
+### Wix sitemap files
+
+Wix published three sitemap files besides `/sitemap.xml`. This site
+has one sitemap. The three old files redirect to it.
+
+| From | To | Reason |
+| --- | --- | --- |
+| `/pages-sitemap.xml` | `/sitemap.xml` | Wix sitemap |
+| `/blog-posts-sitemap.xml` | `/sitemap.xml` | Wix sitemap |
+| `/blog-categories-sitemap.xml` | `/sitemap.xml` | Wix sitemap |
+
 ### Site pages that blog posts link to
 
 Not redirects yet. Decide these with the site page migration.

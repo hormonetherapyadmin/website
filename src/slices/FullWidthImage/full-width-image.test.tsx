@@ -90,6 +90,8 @@ describe("Full width image", () => {
 
     expect(html).toContain(styles.photo);
     expect(html).toContain('alt="A photo"');
+    expect(html).toContain('crossorigin="anonymous"');
+    expect(html).toContain("images.prismic.io");
     expect(html).toContain("max-w-wrap");
   });
 

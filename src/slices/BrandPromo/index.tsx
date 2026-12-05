@@ -8,7 +8,7 @@ import {
   type LinkField,
   type RichTextField,
 } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import Image from "next/image";
 import { useId } from "react";
 import type { BrandKind, PriceUnit } from "@/components/content-blocks";
@@ -400,7 +400,7 @@ function Media({ field, sizes }: { field: ImageField; sizes: string }) {
     return <Image src={field.url} alt={field.alt ?? ""} fill sizes={sizes} />;
   }
 
-  return <PrismicNextImage field={field} fallbackAlt="" fill sizes={sizes} />;
+  return <PrismicImage field={field} fallbackAlt="" fill sizes={sizes} />;
 }
 
 /**

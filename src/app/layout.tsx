@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Besley } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { PrismicPreview } from "@prismicio/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { EditPage } from "@/components/edit-page";
+import { PreviewToolbar } from "@/components/preview-toolbar";
 import { isGoogleAnalyticsEnabled } from "@/lib/env";
 import { GA_MEASUREMENT_ID, SITE_NAME, SITE_URL } from "@/lib/site";
-import { repositoryName } from "@/prismicio";
 import "./globals.css";
 
 const besley = Besley({
@@ -46,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <EditPage />
         </Suspense>
-        <PrismicPreview repositoryName={repositoryName} />
+        <PreviewToolbar />
       </body>
       {isGoogleAnalyticsEnabled() ? (
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />

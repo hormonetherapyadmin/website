@@ -990,8 +990,13 @@ already set there.
     and redirects to the document (`npx prismic preview add`). Page
     Builder thumbnails are separate: they load `/slice-simulator`. The
     repository simulator URL is the site origin
-    (`npx prismic preview set-simulator`). The public site is live, so
-    the Production preview is
+    (`npx prismic preview set-simulator`). The toolbar script
+    (`prismic.js` and the preview shell) renders only while draft mode
+    is on. A public page does not load it. The shell sets third-party
+    cookies, including Hotjar cookies from Prismic, which Lighthouse
+    Best Practices flags. `/api/preview` turns draft mode on before the
+    redirect, so update and exit still have the toolbar. `?edit=1` does
+    not use it. The public site is live, so the Production preview is
     `https://www.hormonetherapyhub.com/api/preview` and the simulator
     is `https://www.hormonetherapyhub.com`. The Development localhost
     preview can stay for local editing, and it only works while this
@@ -1037,7 +1042,11 @@ already set there.
     Vercel serves the redirects Next.js returns. There is no
     `_redirects` file. The quiz also redirects `/find-your-clinic` to
     `/provider-quiz` from the app, on the same deploy as the move. A
-    CMS row with that same From path is left out.
+    CMS row with that same From path is left out. Wix blog archives
+    (`/blog/tags/…`, `/blog/categories/…`, and `/blog/page/N`) and the
+    three Wix sitemap files redirect from the app the same way. The
+    list is `tagRedirectRules` in `src/lib/tag-redirects.ts`. A CMS
+    row with the same From path wins.
 -   `redirectRules` in `src/lib/site-redirects.ts` drops a row with no
     destination and a row that points at itself. It does not reject
     chains, duplicate From paths, or a From path that is also a live
@@ -1085,11 +1094,20 @@ already set there.
     modified click or a browser without JavaScript opens YouTube in a
     new tab. The player is `youtube-nocookie.com` and loads only after
     the click, so YouTube gets no request on page load.
--   Images through Prismic's image CDN (`PrismicNextImage`) with
-    explicit dimensions. `next/image` also allows
-    `images.unsplash.com` (`next.config.ts`), because a Prismic image
-    field can store an Unsplash URL. An unlisted host throws while
-    the page renders.
+-   Images through Prismic's image CDN (`PrismicImage` in
+    `src/components/prismic-image.tsx`, which renders `PrismicNextImage`)
+    with explicit dimensions. The request is anonymous CORS, so a
+    browser signed in to Prismic does not send `prismic-auth`,
+    `SESSION`, `did`, or Hotjar cookies with the picture. The CDN does
+    not set those cookies. SVG files are the exception: `next/image`
+    would otherwise request `*.cdn.prismic.io` directly.
+    `dangerouslyAllowSVG` serves them from this site. Next's default
+    image policy still applies (`script-src 'none'; frame-src 'none';
+    sandbox`). A nav icon used as a CSS mask is loaded through
+    `/_next/image` for the same reason (`src/lib/prismic-media.ts`).
+    `next/image` allows `images.prismic.io`, `*.cdn.prismic.io`, and
+    `images.unsplash.com` (`next.config.ts`). An unlisted host throws
+    while the page renders.
 -   Figtree (body) and Besley (headings) are the site fonts. They are
     self-hosted through `next/font`.
 -   Post cards, the related-posts row, and the build-time list of post
@@ -1099,8 +1117,10 @@ already set there.
     with the rest of the content. Search still loads the story, because
     that is what it searches. Local development still refetches.
 -   No UI component library and no client-side data fetching.
-    Third-party scripts are GA and Vercel Speed Insights. An
-    EmailOctopus embed would be another; see Email capture.
+    Third-party scripts on a public page are GA and Vercel Speed
+    Insights. The Prismic toolbar is draft-mode only, as described
+    under Rendering and content updates. An EmailOctopus embed would
+    be another; see Email capture.
 
 ### Affiliate links
 

@@ -15,8 +15,9 @@ import Link from "next/link";
 
 /*
   All-posts design mockup. Posts are the 13 most recent from the live Wix
-  blog feed (October 2026); the live blog has 142. Pagination links use the
-  live /blog/page/N URLs. The ?type= filter is mockup-only: production
+  blog feed (October 2026); the live blog has 142. Pagination links use
+  the old Wix /blog/page/N addresses, which redirect to /blog. The
+  ?type= filter is mockup-only: production
   filter URLs need an indexing decision (see docs/SEO_AEO_GEO.md).
 */
 

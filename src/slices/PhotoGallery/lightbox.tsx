@@ -132,6 +132,7 @@ export function PhotoButton({ shot }: { shot: GalleryShot }) {
                     height={shot.height}
                     sizes="90vw"
                     unoptimized
+                    crossOrigin="anonymous"
                     className={styles.full}
                   />
                 </div>

@@ -3,7 +3,8 @@ import {
   type EmbedField,
   type RichTextField,
 } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import { PrismicRichText, type RichTextComponents } from "@prismicio/react";
 import type { ReactNode } from "react";
 import { storyLinkRel } from "@/lib/affiliate-link";
@@ -114,7 +115,7 @@ const contentComponents: RichTextComponents = {
   ),
   image: ({ node }) => {
     const image = (
-      <PrismicNextImage
+      <PrismicImage
         field={node}
         fallbackAlt=""
         sizes="(min-width: 72rem) 42rem, 100vw"

@@ -10,7 +10,8 @@ import {
   type RichTextField,
   type TableField,
 } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import {
   PrismicRichText,
   PrismicTable,
@@ -177,9 +178,7 @@ function StoryImage({
   image: PhotoCell["image"];
   sizes: string;
 }) {
-  const picture = (
-    <PrismicNextImage field={image} fallbackAlt="" sizes={sizes} />
-  );
+  const picture = <PrismicImage field={image} fallbackAlt="" sizes={sizes} />;
 
   if (image.linkTo && isFilled.link(image.linkTo)) {
     return (

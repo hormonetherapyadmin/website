@@ -323,6 +323,8 @@ Fields:
 
 The card reads Title, Image, Subtitle, Published, Category, and the
 minutes to read. On a card, the subtitle is limited to three lines.
+Bold, italic, a link, and superscript in the subtitle show on the post.
+A card uses the words only.
 Clinics in the sidebar come from provider tokens in
 the story. A paragraph that is only `{{photos}}` places the next two
 photos side by side. A paragraph that is only `{{photo-text}}` places
@@ -444,6 +446,10 @@ redirect is a row in the repeatable group **Redirects**.
     allowed.
 -   Type --- select, `301 permanent` (default) or `302 temporary`.
 -   Reason --- required key text, so every redirect stays explained.
+
+Wix blog archives (`/blog/tags/…`, `/blog/categories/…`, and
+`/blog/page/N`) and the three Wix sitemap files are not rows on
+this document. The app redirects them. See `docs/MIGRATION_RUNBOOK.md`.
 
 The build fails if a From path is also a live page, duplicates
 another From path, or forms a chain or loop.

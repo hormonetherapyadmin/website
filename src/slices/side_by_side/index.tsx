@@ -7,7 +7,8 @@ import {
   type RichTextField,
   type SelectField,
 } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicImage } from "@/components/prismic-image";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Content } from "@/components/content";
@@ -223,7 +224,7 @@ function Photo({
       preload
     />
   ) : isFilled.image(field) ? (
-    <PrismicNextImage
+    <PrismicImage
       field={field}
       fill
       sizes="(max-width: 960px) 100vw, 560px"
