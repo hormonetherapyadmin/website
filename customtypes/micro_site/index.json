@@ -1,0 +1,106 @@
+{
+  "format": "page",
+  "id": "micro_site",
+  "json": {
+    "Main": {
+      "slices": {
+        "config": {
+          "choices": {
+            "hero": {
+              "type": "SharedSlice"
+            },
+            "start_here": {
+              "type": "SharedSlice"
+            },
+            "posts": {
+              "type": "SharedSlice"
+            },
+            "clinic_comparison": {
+              "type": "SharedSlice"
+            },
+            "quote": {
+              "type": "SharedSlice"
+            },
+            "side_by_side": {
+              "type": "SharedSlice"
+            },
+            "divider": {
+              "type": "SharedSlice"
+            },
+            "boxes": {
+              "type": "SharedSlice"
+            },
+            "brand_promo": {
+              "type": "SharedSlice"
+            },
+            "ribbon": {
+              "type": "SharedSlice"
+            },
+            "text": {
+              "type": "SharedSlice"
+            },
+            "clinic_facts": {
+              "type": "SharedSlice"
+            },
+            "pros_cons": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
+            },
+            "buttons": {
+              "type": "SharedSlice"
+            },
+            "full_width_image": {
+              "type": "SharedSlice"
+            },
+            "photo_gallery": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
+      "indexing": {
+        "config": {
+          "default_value": true,
+          "label": "Indexing",
+          "placeholder_false": "No index",
+          "placeholder_true": "Index"
+        },
+        "type": "Boolean"
+      }
+    }
+  },
+  "label": "Micro Site",
+  "repeatable": false,
+  "status": true
+}

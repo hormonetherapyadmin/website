@@ -11,6 +11,14 @@
         },
         "type": "StructuredText"
       },
+      "budget_note": {
+        "config": {
+          "label": "Note under the budget question",
+          "placeholder": "The line under the budget question. Leave blank to keep the current note. The answer choices stay the same.",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
       "labs": {
         "config": {
           "label": "Lab testing question",
@@ -39,6 +47,32 @@
         "config": {
           "label": "Weight loss and longevity question",
           "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      }
+    },
+    "Intro": {
+      "intro_heading": {
+        "config": {
+          "label": "Heading",
+          "placeholder": "The title on the opening screen. Leave blank to keep the current title.",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "intro_lede": {
+        "config": {
+          "label": "Opening message",
+          "placeholder": "The first paragraph under the title. Leave blank to keep the current wording.",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "intro_note": {
+        "config": {
+          "label": "Name and email note",
+          "placeholder": "The paragraph about not asking for a name, and the optional email. Leave blank to keep the current wording.",
           "single": "paragraph"
         },
         "type": "StructuredText"

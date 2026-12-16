@@ -16,6 +16,11 @@ objective is preservation; optimization follows.
 -   Internal links should point directly to final canonical URLs.
 -   Canonical host is `https://www.hormonetherapyhub.com`; the apex
     domain 301-redirects to it. No trailing slashes.
+-   `menopausepricecheck.com` is a separate site from this repo. Its
+    canonical host is `https://menopausepricecheck.com/`. It does not
+    canonical to the hub. The hub does not link to it. Its sitemap is
+    that one URL. `HormoneTherapyHub.com` on that page is text, not a
+    link.
 -   Wix system URLs (`/blog`, `/blog-feed.xml`, and `/sitemap.xml`)
     stay at those addresses. `/pages-sitemap.xml`,
     `/blog-posts-sitemap.xml`, and `/blog-categories-sitemap.xml`
@@ -178,8 +183,9 @@ The canonical is `/search`. `?q=` repeats that search for someone with
 the link. It is not a separate indexable URL, and the page has no type
 filter.
 
-`/provider-quiz` is the clinic quiz. Answers stay in the page, so
-the quiz does not create extra indexable URLs. The canonical is
+`/provider-quiz` is the clinic quiz. Answers stay off the URL, in the
+page and in the `hth_quiz_results` cookie, so the quiz does not create
+extra indexable URLs. The canonical is
 `/provider-quiz`. `/find-your-clinic` redirects there.
 
 `/slice-simulator` is the Page Builder thumbnail route. It is always

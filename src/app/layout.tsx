@@ -6,7 +6,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { EditPage } from "@/components/edit-page";
 import { PreviewToolbar } from "@/components/preview-toolbar";
 import { isGoogleAnalyticsEnabled } from "@/lib/env";
-import { GA_MEASUREMENT_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  googleAnalyticsId,
+  isPriceCheckSite,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const besley = Besley({
@@ -22,16 +27,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const analyticsId = googleAnalyticsId();
   return (
     <html lang="en" className={besley.variable} data-scroll-behavior="smooth">
       <head>
-        <link rel="describedby" href={`${SITE_URL}/llms.txt`} />
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title={SITE_NAME}
-          href={`${SITE_URL}/blog-feed.xml`}
-        />
+        {isPriceCheckSite() ? null : (
+          <>
+            <link rel="describedby" href={`${SITE_URL}/llms.txt`} />
+            <link
+              rel="alternate"
+              type="application/rss+xml"
+              title={SITE_NAME}
+              href={`${SITE_URL}/blog-feed.xml`}
+            />
+          </>
+        )}
       </head>
       <body className="antialiased">
         <a
@@ -47,8 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <PreviewToolbar />
       </body>
-      {isGoogleAnalyticsEnabled() ? (
-        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      {isGoogleAnalyticsEnabled() && analyticsId ? (
+        <GoogleAnalytics gaId={analyticsId} />
       ) : null}
     </html>
   );

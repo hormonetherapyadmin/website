@@ -68,11 +68,16 @@ The button is three fields at the top of **Main menu**: **Header button
 label**, **Header button icon**, and **Header button link**. Leave the
 label or the link blank and the button is hidden. The icon is optional.
 It is any image on a transparent background, shown in the button color.
-The published menu's button says "Find your clinic" and links to
-`/provider-quiz`, the clinic quiz. That label, icon, and link are
-these three fields. The quiz page heading is separate. It is
-`QUIZ_TITLE` in `src/lib/site.ts`, currently "Match me an online
-provider", and it is also the page title and the name on `/sitemap`.
+The header button label is **Find My HRT Match** and it links to
+`/provider-quiz`, the clinic quiz. The code fallback and
+`scripts/import-navigation.mts` use that label. The published
+Navigation document is what the hub shows, so set **Header button
+label** there and publish it. Until that publish, the live button
+keeps the label already on the document. That label, icon, and link are
+these three fields. The quiz page heading is the Heading field on the Clinic quiz Intro
+tab. A blank field keeps `QUIZ_TITLE` in `src/lib/site.ts`, currently
+"Match me an online provider". That heading is the page title and the
+name on `/sitemap`.
 The first link in the HRT 101 menu is Provider quiz, a web address for
 `/provider-quiz`. The quiz is an app route, so that menu link is not
 a page document. `/find-your-clinic` redirects there. The footer HRT 101
@@ -133,24 +138,67 @@ field has no custom type. This strip is not that notice.
 ### Clinic quiz
 
 Singleton, `customtypes/quiz`. No public URL. The page is the app route
-`/provider-quiz`. `/find-your-clinic` redirects there. The page heading is `QUIZ_TITLE` in
-`src/lib/site.ts`. Peggy can reword each of the five questions. A
-blank field keeps the wording shipped with the site. The answer
-choices and the points stay in code. She
-cannot add, remove, or reorder questions here. After the fifth
-question, an optional email screen offers coupon and price updates.
-Leaving it blank, or choosing skip, still shows the results. A skip
-also shows the same signup again under the result cards. A filled
-address posts to `/api/newsletter`, which adds a pending EmailOctopus
-contact when the server has the list and key. The button is not a live
-signup until that setup is finished. See `docs/PROJECT_PLAN.md`,
-"Email capture."
+`/provider-quiz`. `/find-your-clinic` redirects there. The editor has
+two tabs. Questions is first. Intro is second.
+
+Intro is the opening screen: Heading, Opening message, and Name and
+email note. A blank field keeps the wording shipped with the site.
+The heading is also the page title and the name on `/sitemap`. Until
+that field is filled, the heading is `QUIZ_TITLE` in `src/lib/site.ts`,
+currently "Match me an online provider". The Start button stays in
+the app.
+
+Questions is the five questions, in the order the quiz asks them.
+Monthly budget, the note under that question, lab testing,
+testosterone, clinician visit, and weight loss and longevity. A blank
+field keeps that line's built-in wording. The answer choices and the
+points stay in code. She cannot add, remove, or reorder questions
+here. The older insurance, carrier, formulation, and peptide fields
+are not part of this quiz.
+
+After the fifth question, an optional email screen offers coupon and
+price updates. Leaving it blank, or choosing skip, still shows the
+results. A skip also shows the same signup again under the result
+cards. A filled address posts to `/api/newsletter`, which adds a
+pending EmailOctopus contact when the server has the list and key.
+The button is not a live signup until that setup is finished. See
+`docs/PROJECT_PLAN.md`, "Email capture."
+
+When the results show, the browser stores the five answers in a
+first-party cookie, `hth_quiz_results`, for one year. The cookie has
+no name and no email. A later visit to `/provider-quiz` opens on
+those results, and it does not play the fireworks again. Retake quiz
+deletes the cookie and returns to the opening screen.
 
 ### Homepage
 
 The homepage is one single page type. `/` renders its slices. Its
 slices, the shared Section fields, and the rich text rules are
 specified in `docs/SLICE_MODEL.md`.
+
+### Micro Site
+
+Single page type, `customtypes/micro_site`. One document. It is the
+page at `https://menopausepricecheck.com/`, served by a second Vercel
+project from this repo when `NEXT_PUBLIC_SITE` is `price-check`. The
+hub does not route it. `prismic.config.json` has no path for it, so
+hub links do not resolve to a hub URL.
+
+The slice zone allows every slice the Page type allows. SEO fields
+are meta title, meta description, social image, and Indexing. Indexing
+defaults to on. The deploy is still noindex unless `ALLOW_INDEXING=true`.
+
+Until that document is published with at least one slice, `/` renders
+the approved ads outline in code. A published slice zone replaces that
+outline. The footer disclosure stays. `HormoneTherapyHub.com` in the
+outline is bold text, not a link. The same rule applies when the slice
+zone is used: do not link that domain.
+
+The chart form posts to `/api/newsletter` with source `price-check`,
+on the same EmailOctopus list as the quiz. The address is not an
+analytics property. The signup is not a finished public form until
+`/privacy-policy` exists and the confirmation email includes
+`/hrt-price-comparison-chart`. There is no PDF.
 
 ### Blog
 
@@ -271,8 +319,10 @@ brand’s name, logo, price, page, review, and affiliate link, plus
 brand’s code. Winona has no code, so the quiz shows a badge that the
 discount is applied by the link. A brand with no published document
 is left off the results, and the next published brand fills that
-place. The question wording is the Clinic quiz singleton. Answer
-choices and scores stay in code.
+place. The opening screen and the question wording are the Clinic
+quiz singleton. Answer choices and scores stay in code. Finished
+answers stay in the `hth_quiz_results` cookie so a return visit opens
+on the results. Retake quiz clears that cookie.
 
 ### Provider Review
 

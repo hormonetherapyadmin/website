@@ -16,10 +16,13 @@ import {
   DISCLOSURE_HREF,
   PRICE_COMPARISON_PATH,
   PRIVACY_HREF,
-  QUIZ_TITLE,
 } from "@/lib/site";
 import { visitLinkProps } from "@/lib/affiliate-link";
-import { questionWording, type QuizWording } from "@/lib/quiz-copy";
+import { introCopy, questionWording, type QuizWording } from "@/lib/quiz-copy";
+import {
+  clearQuizResultsCookie,
+  writeQuizResultsCookie,
+} from "@/lib/quiz-results-cookie";
 import type { QuizBrandCard } from "@/lib/quiz-brands";
 import {
   QUIZ_QUESTIONS,
@@ -68,15 +71,18 @@ function shownResults(
 
 export function ClinicQuiz({
   brands,
-  wording = { prompts: {} },
+  wording = { prompts: {}, notes: {} },
+  savedAnswers = null,
 }: {
   brands: readonly QuizBrandCard[];
   wording?: QuizWording;
+  savedAnswers?: QuizAnswers | null;
 }) {
-  const [phase, setPhase] = useState<Phase>("intro");
-  const [answers, setAnswers] = useState<QuizAnswers>({});
+  const [phase, setPhase] = useState<Phase>(savedAnswers ? "results" : "intro");
+  const [answers, setAnswers] = useState<QuizAnswers>(savedAnswers ?? {});
   const [mail, setMail] = useState<MailNotice>(null);
   const [mailOffer, setMailOffer] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
   const started = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -125,6 +131,8 @@ export function ClinicQuiz({
     });
     setMail(hasEmail ? notice : null);
     setMailOffer(choice === "skip");
+    writeQuizResultsCookie(answers);
+    setCelebrate(true);
     const ranked = shownResults(answers, brands);
     trackEvent("quiz_complete", {
       quiz_id: QUIZ_ID,
@@ -151,10 +159,12 @@ export function ClinicQuiz({
   }
 
   function restart() {
+    clearQuizResultsCookie();
     started.current = false;
     setAnswers({});
     setMail(null);
     setMailOffer(false);
+    setCelebrate(false);
     setPhase("intro");
   }
 
@@ -170,7 +180,7 @@ export function ClinicQuiz({
         }
       >
         {phase === "intro" ? (
-          <Intro onStart={start} />
+          <Intro wording={wording} onStart={start} />
         ) : phase === "newsletter" ? (
           <Newsletter
             headingRef={headingRef}
@@ -184,6 +194,7 @@ export function ClinicQuiz({
             brands={brands}
             mail={mail}
             mailOffer={mailOffer}
+            celebrate={celebrate}
             onJoined={(notice) => {
               setMail(notice);
               setMailOffer(false);
@@ -223,20 +234,20 @@ function BackArrow() {
   );
 }
 
-function Intro({ onStart }: { onStart: () => void }) {
+function Intro({
+  wording,
+  onStart,
+}: {
+  wording: QuizWording;
+  onStart: () => void;
+}) {
+  const intro = introCopy(wording);
   return (
     <div className={styles.intro}>
-      <h1 className={styles.heading}>{QUIZ_TITLE}</h1>
+      <h1 className={styles.heading}>{intro.heading}</h1>
       <div className={styles.introCopy}>
-        <p className={styles.lede}>
-          Five short questions. I’ll point you toward clinics I’ve used, based
-          on budget and how you want to get care. This is my experience, not
-          medical advice.
-        </p>
-        <p className={styles.privacy}>
-          I won’t ask for your name. At the end you can add your email for
-          coupon codes and price updates, or skip it.
-        </p>
+        <p className={styles.lede}>{intro.lede}</p>
+        <p className={styles.privacy}>{intro.note}</p>
         <button type="button" className={styles.primary} onClick={onStart}>
           Start
         </button>
@@ -773,6 +784,7 @@ function Results({
   brands,
   mail,
   mailOffer,
+  celebrate,
   onJoined,
   onRestart,
 }: {
@@ -781,6 +793,7 @@ function Results({
   brands: readonly QuizBrandCard[];
   mail: MailNotice;
   mailOffer: boolean;
+  celebrate: boolean;
   onJoined: (notice: MailNotice) => void;
   onRestart: () => void;
 }) {
@@ -794,7 +807,7 @@ function Results({
 
   return (
     <>
-      <Fireworks />
+      {celebrate ? <Fireworks /> : null}
       <div className={styles.resultsHead}>
         <h1 ref={headingRef} tabIndex={-1} className={styles.heading}>
           Clinics that fit
@@ -841,29 +854,21 @@ function Results({
           ) : null}
           {mailOffer ? <ResultsSignup onJoined={onJoined} /> : null}
           <InsuranceNote brands={brands} />
-          <hr className={styles.resultsRule} />
-          <div className={styles.resultsLinks}>
-            <button
-              type="button"
-              className={styles.restart}
-              onClick={onRestart}
-            >
-              <span aria-hidden="true">
-                <HugeiconsIcon
-                  icon={RefreshIcon}
-                  size={18}
-                  strokeWidth={1.75}
-                />
-              </span>
-              Retake quiz
-            </button>
-            <Link href={PRICE_COMPARISON_PATH}>
-              Compare all 12 providers side by side
-            </Link>
-          </div>
           {disclosure}
         </div>
       )}
+      <hr className={styles.resultsRule} />
+      <div className={styles.resultsLinks}>
+        <button type="button" className={styles.restart} onClick={onRestart}>
+          <span aria-hidden="true">
+            <HugeiconsIcon icon={RefreshIcon} size={18} strokeWidth={1.75} />
+          </span>
+          Retake quiz
+        </button>
+        <Link href={PRICE_COMPARISON_PATH}>
+          Compare all 12 providers side by side
+        </Link>
+      </div>
     </>
   );
 }

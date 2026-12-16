@@ -248,6 +248,102 @@ export type HomepageDocument<Lang extends string = string> =
     Lang
   >;
 
+type MicroSiteDocumentDataSlicesSlice =
+  | HeroSlice
+  | StartHereSlice
+  | PostsSlice
+  | ClinicComparisonSlice
+  | QuoteSlice
+  | SideBySideSlice
+  | DividerSlice
+  | BoxesSlice
+  | BrandPromoSlice
+  | RibbonSlice
+  | TextSlice
+  | ClinicFactsSlice
+  | ProsConsSlice
+  | FaqSlice
+  | ButtonsSlice
+  | FullWidthImageSlice
+  | PhotoGallerySlice;
+
+/**
+ * Content for Micro Site documents
+ */
+interface MicroSiteDocumentData {
+  /**
+   * Slice Zone field in *Micro Site*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: micro_site.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<MicroSiteDocumentDataSlicesSlice>;
+
+  /**
+   * Meta Title field in *Micro Site*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: micro_site.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Micro Site*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: micro_site.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Micro Site*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: micro_site.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+
+  /**
+   * Indexing field in *Micro Site*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: micro_site.indexing
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  indexing: prismic.BooleanField;
+}
+
+/**
+ * Micro Site document from Prismic
+ *
+ * - **API ID**: `micro_site`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type MicroSiteDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<MicroSiteDocumentData>,
+    "micro_site",
+    Lang
+  >;
+
 /**
  * Item in *Navigation → Menu items → Menu links*
  */
@@ -1229,6 +1325,17 @@ interface QuizDocumentData {
   budget: prismic.RichTextField;
 
   /**
+   * Note under the budget question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: The line under the budget question. Leave blank to keep the current note. The answer choices stay the same.
+   * - **API ID Path**: quiz.budget_note
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  budget_note: prismic.RichTextField;
+
+  /**
    * Lab testing question field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
@@ -1271,6 +1378,39 @@ interface QuizDocumentData {
    * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   extras: prismic.RichTextField;
+
+  /**
+   * Heading field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: The title on the opening screen. Leave blank to keep the current title.
+   * - **API ID Path**: quiz.intro_heading
+   * - **Tab**: Intro
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  intro_heading: prismic.RichTextField;
+
+  /**
+   * Opening message field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: The first paragraph under the title. Leave blank to keep the current wording.
+   * - **API ID Path**: quiz.intro_lede
+   * - **Tab**: Intro
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  intro_lede: prismic.RichTextField;
+
+  /**
+   * Name and email note field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: The paragraph about not asking for a name, and the optional email. Leave blank to keep the current wording.
+   * - **API ID Path**: quiz.intro_note
+   * - **Tab**: Intro
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  intro_note: prismic.RichTextField;
 }
 
 /**
@@ -1369,6 +1509,7 @@ export type RedirectDocument<Lang extends string = string> =
 export type AllDocumentTypes =
   | AuthorDocument
   | HomepageDocument
+  | MicroSiteDocument
   | NavigationDocument
   | PageDocument
   | PostDocument
@@ -6286,6 +6427,9 @@ declare module "@prismicio/client" {
       HomepageDocument,
       HomepageDocumentData,
       HomepageDocumentDataSlicesSlice,
+      MicroSiteDocument,
+      MicroSiteDocumentData,
+      MicroSiteDocumentDataSlicesSlice,
       NavigationDocument,
       NavigationDocumentData,
       NavigationDocumentDataMainItemsLinksItem,

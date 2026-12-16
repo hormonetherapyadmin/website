@@ -14,8 +14,9 @@ describe("isNewsletterEmail", () => {
 });
 
 describe("newsletterSource", () => {
-  it("allows the quiz and nothing else yet", () => {
+  it("allows the quiz, the price-check form, and nothing else yet", () => {
     expect(newsletterSource("provider-quiz")).toBe("provider-quiz");
+    expect(newsletterSource("price-check")).toBe("price-check");
     expect(newsletterSource("trusted-providers")).toBeNull();
     expect(newsletterSource(null)).toBeNull();
   });

@@ -22,6 +22,7 @@ custom type. The clinic has no public page. A clinic page is a Page.
 | Document | Kind | Why |
 | --- | --- | --- |
 | Homepage | Page type, single | The `/` page |
+| Micro Site | Page type, single | `menopausepricecheck.com` only. File: `customtypes/micro_site`. Same slices as Page. The hub has no route for it. |
 | Blog | Page type, single | The `/blog` page |
 | Provider (labeled Brand) | Custom type | The clinic or product every slice links to. File: `customtypes/provider` |
 | Post | Page type | A blog post. File: `customtypes/post` |

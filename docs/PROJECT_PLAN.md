@@ -1152,6 +1152,14 @@ already set there.
     root layout. The component renders only when `VERCEL_ENV` is
     `production`, so Preview deployments and local development do not
     send hits. The other web stream, `G-BH971N6ZDY`, is not loaded.
+-   Menopause Price Check is a second Vercel project from this repo,
+    `NEXT_PUBLIC_SITE=price-check`, domain `menopausepricecheck.com`.
+    It stays in this GA4 property. Add a web stream for that domain.
+    Put that stream’s measurement ID in `PRICE_CHECK_GA_MEASUREMENT_ID`
+    on the price-check project only. The microsite does not load
+    `G-VK8P9CJBX2`. The chart form sends `newsletter_signup` with
+    `source` `price-check` and `result`. The address is not a property.
+    Owner decision, 2026-12-16.
 -   Vercel Speed Insights (`@vercel/speed-insights` 2.1.0,
     `<SpeedInsights />` in the root layout) reports Core Web Vitals.
     It sends on Vercel deployments, including Preview. Local
@@ -1175,11 +1183,15 @@ already set there.
     `joi_1,musely_2,effecty_3`. A result visit sends
     `affiliate_click` with `placement` `quiz_result` and `page_type`
     `quiz`. The insurance note’s MyMenopauseRx link uses placement
-    `quiz_insurance`. Question wording is the Clinic quiz singleton.
-    A blank question keeps the built-in wording. Answer choices and
+    `quiz_insurance`. The opening screen and the question wording are
+    the Clinic quiz singleton, on the Intro and Questions tabs. A
+    blank field keeps the built-in wording. Answer choices and
     weights stay in code. Each result is a published Brand
     (`provider`) looked up by UID. There are five questions and
     twelve brands. Ties break in the order in `src/lib/quiz.ts`.
+    Finished answers are stored in the `hth_quiz_results` cookie for
+    one year, with no name and no email. A return visit opens on the
+    results. Retake quiz deletes the cookie.
 -   Search Console verification before launch.
 
 ### Email capture
@@ -1233,7 +1245,8 @@ Setup, in order. Checked 2026-11-30.
     has double opt-in off.
 4.  The server route is `POST /api/newsletter`, not the EmailOctopus
     embed script. The quiz button posts
-    `{ email, source: "provider-quiz" }`. The route calls the contact
+    `{ email, source: "provider-quiz" }`. The price-check chart form
+    posts `{ email, source: "price-check" }`. The route calls the contact
     API above, tags the contact `provider-quiz`, and sends
     `status: "pending"`. A created pending contact, and a 409 (already
     on the list), still show the results. Any other failure still

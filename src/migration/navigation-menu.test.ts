@@ -39,7 +39,7 @@ describe("navigation menu", () => {
 
   it("links the header button to the clinic quiz", () => {
     const data = navigationData(pages);
-    expect(data.header_button_label).toBe("Find your clinic");
+    expect(data.header_button_label).toBe("Find My HRT Match");
     expect(data.header_button_link).toEqual({
       link_type: "Web",
       url: "/provider-quiz",

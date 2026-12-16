@@ -1,4 +1,4 @@
-import { QUIZ_PATH } from "../lib/site.ts";
+import { HUB_MATCH_BUTTON, QUIZ_PATH } from "../lib/site.ts";
 
 // The header and footer Peggy edits on the Navigation document.
 // Archived pages stay off the menu. Menu links are documents, so an
@@ -105,7 +105,7 @@ const reviews: MenuLink[] = [
 ];
 
 export const NAVIGATION_MENU = {
-  button: { label: "Find your clinic", href: QUIZ_PATH },
+  button: { label: HUB_MATCH_BUTTON, href: QUIZ_PATH },
   main: [
     { label: "HRT 101", links: hrt101 },
     { label: "Symptoms", links: symptoms },
