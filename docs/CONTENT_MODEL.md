@@ -203,6 +203,9 @@ outline. The footer disclosure stays. `HormoneTherapyHub.com` in the
 outline is bold text, not a link. The same rule applies when the slice
 zone is used: do not link that domain.
 
+`scripts/import-micro-site.mts` sends that slice version of the outline
+as the Micro Site document. It never publishes, and a rerun replaces
+the document's slices, so after Peggy edits in Prismic, do not rerun it.
 The outline maps onto slices this way. Quiz preview, Icon cards, and
 the Side by side Email form variation were added for it. The rest
 reuse existing slices.
