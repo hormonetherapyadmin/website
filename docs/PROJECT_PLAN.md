@@ -1160,6 +1160,13 @@ already set there.
     `G-VK8P9CJBX2`. The chart form sends `newsletter_signup` with
     `source` `price-check` and `result`. The address is not a property.
     Owner decision, 2026-12-16.
+-   The price-check project has no Prismic preview; `/api/preview` and
+    `/api/exit-preview` are 404 there. Publishing is the update. Set
+    `PRISMIC_WEBHOOK_SECRET` on that project and add a second Prismic
+    webhook to `https://menopausepricecheck.com/api/revalidate` with
+    the same secret, on publish and unpublish. Without it the microsite
+    keeps its cached Prismic content after a publish. Owner decision,
+    2026-12-17.
 -   Vercel Speed Insights (`@vercel/speed-insights` 2.1.0,
     `<SpeedInsights />` in the root layout) reports Core Web Vitals.
     It sends on Vercel deployments, including Preview. Local

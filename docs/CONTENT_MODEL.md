@@ -188,6 +188,15 @@ The slice zone allows every slice the Page type allows. SEO fields
 are meta title, meta description, social image, and Indexing. Indexing
 defaults to on. The deploy is still noindex unless `ALLOW_INDEXING=true`.
 
+The slices are the same ones the hub uses, and every new slice works
+on both sites.
+
+Micro Site has no preview. Edit the document and publish it; the
+change is live on the next visit. "Preview the page" on this document
+opens the hub, not the microsite. On menopausepricecheck.com,
+`?edit=1` shows the Edit button, which opens the document in the Page
+Builder.
+
 Until that document is published with at least one slice, `/` renders
 the approved ads outline in code. A published slice zone replaces that
 outline. The footer disclosure stays. `HormoneTherapyHub.com` in the

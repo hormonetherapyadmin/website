@@ -10,6 +10,13 @@ describe("price-check paths", () => {
     expect(isPriceCheckPathAllowed("/price-check-lost")).toBe(true);
   });
 
+  it("keeps the publish webhook and edit link, not preview", () => {
+    expect(isPriceCheckPathAllowed("/api/revalidate")).toBe(true);
+    expect(isPriceCheckPathAllowed("/api/edit")).toBe(true);
+    expect(isPriceCheckPathAllowed("/api/preview")).toBe(false);
+    expect(isPriceCheckPathAllowed("/api/exit-preview")).toBe(false);
+  });
+
   it("leaves hub pages off the domain", () => {
     expect(isPriceCheckPathAllowed("/provider-quiz")).toBe(false);
     expect(isPriceCheckPathAllowed("/post/alloy-review")).toBe(false);

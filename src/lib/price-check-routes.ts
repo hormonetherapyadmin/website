@@ -1,4 +1,7 @@
-/** Paths the price-check domain may serve. Every other path is a 404. */
+/**
+ * Paths the price-check domain may serve. Every other path is a 404.
+ * Preview is off here: a published edit goes live through the webhook.
+ */
 export function isPriceCheckPathAllowed(pathname: string): boolean {
   if (
     pathname === "/" ||
@@ -11,8 +14,6 @@ export function isPriceCheckPathAllowed(pathname: string): boolean {
   }
   return (
     pathname === "/api/newsletter" ||
-    pathname === "/api/preview" ||
-    pathname === "/api/exit-preview" ||
     pathname === "/api/revalidate" ||
     pathname === "/api/edit"
   );
