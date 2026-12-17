@@ -139,7 +139,7 @@ field has no custom type. This strip is not that notice.
 
 Singleton, `customtypes/quiz`. No public URL. The page is the app route
 `/provider-quiz`. `/find-your-clinic` redirects there. The editor has
-two tabs. Questions is first. Intro is second.
+two tabs. Intro is first. Questions is second.
 
 Intro is the opening screen: Heading, Opening message, and Name and
 email note. A blank field keeps the wording shipped with the site.
@@ -193,6 +193,26 @@ the approved ads outline in code. A published slice zone replaces that
 outline. The footer disclosure stays. `HormoneTherapyHub.com` in the
 outline is bold text, not a link. The same rule applies when the slice
 zone is used: do not link that domain.
+
+The outline maps onto slices this way. Quiz preview, Icon cards, and
+the Side by side Email form variation were added for it. The rest
+reuse existing slices.
+
+| Outline section | Slice |
+| --- | --- |
+| Hero | Hero, Home |
+| Free comparison chart, and the closing band | Side by side, Email form |
+| How do I know | Side by side, Image |
+| The five questions and how to take the quiz | Quiz preview |
+| The real cost, heading and photo | Side by side, Image |
+| The six cost cards, and Today vs. five years | Icon cards |
+| How to take the quiz, under the cost cards | Text, one paragraph with the Note label |
+| Why waiting costs more, and The Turning Point | Text, then Ribbon with a Navy box |
+| The squiggle between sections | Divider, Squiggly |
+
+The outline's white bands are Background White. The outline hero's gradient
+and smaller title are not on the Home hero. The topic icons in the
+chart band are a plain list in the Email form Content.
 
 The chart form posts to `/api/newsletter` with source `price-check`,
 on the same EmailOctopus list as the quiz. The address is not an

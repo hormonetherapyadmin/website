@@ -265,7 +265,9 @@ type MicroSiteDocumentDataSlicesSlice =
   | FaqSlice
   | ButtonsSlice
   | FullWidthImageSlice
-  | PhotoGallerySlice;
+  | PhotoGallerySlice
+  | QuizPreviewSlice
+  | IconCardsSlice;
 
 /**
  * Content for Micro Site documents
@@ -280,9 +282,7 @@ interface MicroSiteDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/slices
    */
-  slices: prismic.SliceZone<MicroSiteDocumentDataSlicesSlice>;
-
-  /**
+  slices: prismic.SliceZone<MicroSiteDocumentDataSlicesSlice>; /**
    * Meta Title field in *Micro Site*
    *
    * - **Field Type**: Text
@@ -599,7 +599,9 @@ type PageDocumentDataSlicesSlice =
   | FaqSlice
   | ButtonsSlice
   | FullWidthImageSlice
-  | PhotoGallerySlice;
+  | PhotoGallerySlice
+  | QuizPreviewSlice
+  | IconCardsSlice;
 
 /**
  * Content for Page documents
@@ -1314,76 +1316,10 @@ export type ProviderDocument<Lang extends string = string> =
  */
 interface QuizDocumentData {
   /**
-   * Monthly budget question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.budget
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  budget: prismic.RichTextField;
-
-  /**
-   * Note under the budget question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The line under the budget question. Leave blank to keep the current note. The answer choices stay the same.
-   * - **API ID Path**: quiz.budget_note
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  budget_note: prismic.RichTextField;
-
-  /**
-   * Lab testing question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.labs
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  labs: prismic.RichTextField;
-
-  /**
-   * Testosterone question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.testosterone
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  testosterone: prismic.RichTextField;
-
-  /**
-   * Clinician visit question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.visit
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  visit: prismic.RichTextField;
-
-  /**
-   * Weight loss and longevity question field in *Clinic quiz*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.
-   * - **API ID Path**: quiz.extras
-   * - **Tab**: Questions
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  extras: prismic.RichTextField;
-
-  /**
    * Heading field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: The title on the opening screen. Leave blank to keep the current title.
+   * - **Placeholder**: *None*
    * - **API ID Path**: quiz.intro_heading
    * - **Tab**: Intro
    * - **Documentation**: https://prismic.io/docs/fields/rich-text
@@ -1394,7 +1330,7 @@ interface QuizDocumentData {
    * Opening message field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: The first paragraph under the title. Leave blank to keep the current wording.
+   * - **Placeholder**: *None*
    * - **API ID Path**: quiz.intro_lede
    * - **Tab**: Intro
    * - **Documentation**: https://prismic.io/docs/fields/rich-text
@@ -1405,12 +1341,76 @@ interface QuizDocumentData {
    * Name and email note field in *Clinic quiz*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: The paragraph about not asking for a name, and the optional email. Leave blank to keep the current wording.
+   * - **Placeholder**: *None*
    * - **API ID Path**: quiz.intro_note
    * - **Tab**: Intro
    * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
-  intro_note: prismic.RichTextField;
+  intro_note: prismic.RichTextField; /**
+   * Monthly budget question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.budget
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  budget: prismic.RichTextField;
+
+  /**
+   * Note under the budget question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.budget_note
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  budget_note: prismic.RichTextField;
+
+  /**
+   * Lab testing question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.labs
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  labs: prismic.RichTextField;
+
+  /**
+   * Testosterone question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.testosterone
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  testosterone: prismic.RichTextField;
+
+  /**
+   * Clinician visit question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.visit
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  visit: prismic.RichTextField;
+
+  /**
+   * Weight loss and longevity question field in *Clinic quiz*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz.extras
+   * - **Tab**: Questions
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  extras: prismic.RichTextField;
 }
 
 /**
@@ -1651,6 +1651,7 @@ export interface BoxesSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -1912,6 +1913,7 @@ export interface BrandPromoSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2045,6 +2047,7 @@ export interface ButtonsSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2277,6 +2280,7 @@ export interface ClinicComparisonSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2384,6 +2388,7 @@ export interface ClinicComparisonSliceChartPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2542,6 +2547,7 @@ export interface ClinicFactsSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2648,6 +2654,7 @@ export interface DividerSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2808,6 +2815,7 @@ export interface FaqSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -2910,6 +2918,7 @@ export interface FullWidthImageSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3136,6 +3145,7 @@ export interface HeroSliceHomePrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3253,6 +3263,7 @@ export interface HeroSliceSubpagePrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3370,6 +3381,7 @@ export interface HeroSliceBrandsPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3538,6 +3550,7 @@ export interface HeroSliceProviderPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3645,6 +3658,7 @@ export interface HeroSliceCenteredPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3715,6 +3729,191 @@ type HeroSliceVariation =
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
+
+/**
+ * Item in *Icon cards → Default → Primary → Cards*
+ */
+export interface IconCardsSliceDefaultPrimaryCardsItem {
+  /**
+   * Icon field in *Icon cards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **API ID Path**: icon_cards.default.primary.cards[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Wallet"
+    | "Lab test"
+    | "Sparkles"
+    | "Video call"
+    | "Heart"
+    | "Brain"
+    | "Money"
+    | "Medicine"
+    | "Clothes"
+    | "Fan"
+    | "Smile"
+    | "Sun"
+    | "Calendar"
+  >;
+
+  /**
+   * Heading field in *Icon cards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Work & Focus
+   * - **API ID Path**: icon_cards.default.primary.cards[].heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Sentence field in *Icon cards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: icon_cards.default.primary.cards[].text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Navy card field in *Icon cards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: icon_cards.default.primary.cards[].navy
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  navy: prismic.BooleanField;
+}
+
+/**
+ * Primary content in *Icon cards → Default → Primary*
+ */
+export interface IconCardsSliceDefaultPrimary {
+  /**
+   * Eyebrow field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: icon_cards.default.primary.small_heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  small_heading: prismic.RichTextField;
+
+  /**
+   * Heading (H2) field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Today vs. Five Years From Now
+   * - **API ID Path**: icon_cards.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Content field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: icon_cards.default.primary.intro
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  intro: prismic.RichTextField;
+
+  /**
+   * Cards field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: icon_cards.default.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<Simplify<IconCardsSliceDefaultPrimaryCardsItem>>;
+
+  /**
+   * Background field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Transparent
+   * - **API ID Path**: icon_cards.default.primary.background
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  background: prismic.SelectField<
+    | "Transparent"
+    | "White"
+    | "Cream"
+    | "Pink"
+    | "Blue"
+    | "Yellow"
+    | "Lavender"
+    | "Raspberry"
+    | "Navy",
+    "filled"
+  >;
+
+  /**
+   * Space above field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: icon_cards.default.primary.space_above
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_above: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Space below field in *Icon cards → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: icon_cards.default.primary.space_below
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_below: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Default variation for Icon cards Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type IconCardsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<IconCardsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Icon cards*
+ */
+type IconCardsSliceVariation = IconCardsSliceDefault;
+
+/**
+ * Icon cards Shared Slice
+ *
+ * - **API ID**: `icon_cards`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type IconCardsSlice = prismic.SharedSlice<
+  "icon_cards",
+  IconCardsSliceVariation
+>;
 
 /**
  * Item in *Photo gallery → Gallery → Primary → Photos*
@@ -3829,6 +4028,7 @@ export interface PhotoGallerySliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -3976,6 +4176,7 @@ export interface PhotoGallerySlicePairPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4138,6 +4339,7 @@ export interface PostsSliceHomePrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4277,6 +4479,7 @@ export interface PostsSliceFeaturedPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4424,6 +4627,7 @@ export interface PostsSliceGridPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4550,6 +4754,7 @@ export interface PostsSliceRowPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4667,6 +4872,7 @@ export interface PostsSlicePickedPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4848,6 +5054,7 @@ export interface ProsConsSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -4915,6 +5122,222 @@ type ProsConsSliceVariation = ProsConsSliceDefault;
 export type ProsConsSlice = prismic.SharedSlice<
   "pros_cons",
   ProsConsSliceVariation
+>;
+
+/**
+ * Item in *Quiz preview → Default → Primary → Questions*
+ */
+export interface QuizPreviewSliceDefaultPrimaryQuestionsItem {
+  /**
+   * Question field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Ideal Monthly Budget
+   * - **API ID Path**: quiz_preview.default.primary.questions[].question
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  question: prismic.RichTextField;
+
+  /**
+   * Icon field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: The first question is the large card and shows no icon.
+   * - **API ID Path**: quiz_preview.default.primary.questions[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Wallet"
+    | "Lab test"
+    | "Sparkles"
+    | "Video call"
+    | "Heart"
+    | "Brain"
+    | "Money"
+    | "Medicine"
+    | "Clothes"
+    | "Fan"
+    | "Smile"
+    | "Sun"
+    | "Calendar"
+  >;
+
+  /**
+   * Option A field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Lower Monthly Cost
+   * - **API ID Path**: quiz_preview.default.primary.questions[].option_a
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  option_a: prismic.KeyTextField;
+
+  /**
+   * Line under Option A field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Focus on budget-friendly self-pay plans or lower monthly ranges.
+   * - **API ID Path**: quiz_preview.default.primary.questions[].option_a_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  option_a_text: prismic.KeyTextField;
+
+  /**
+   * Option B field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Flexible / All-Inclusive
+   * - **API ID Path**: quiz_preview.default.primary.questions[].option_b
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  option_b: prismic.KeyTextField;
+
+  /**
+   * Line under Option B field in *Quiz preview → Default → Primary → Questions*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Willing to invest more for broader support or bundled care options.
+   * - **API ID Path**: quiz_preview.default.primary.questions[].option_b_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  option_b_text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Quiz preview → Default → Primary*
+ */
+export interface QuizPreviewSliceDefaultPrimary {
+  /**
+   * Eyebrow field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_preview.default.primary.small_heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  small_heading: prismic.RichTextField;
+
+  /**
+   * Heading (H2) field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Want to Skip the Hours of Research?
+   * - **API ID Path**: quiz_preview.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Content field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_preview.default.primary.intro
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  intro: prismic.RichTextField;
+
+  /**
+   * Questions field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_preview.default.primary.questions[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  questions: prismic.GroupField<
+    Simplify<QuizPreviewSliceDefaultPrimaryQuestionsItem>
+  >;
+
+  /**
+   * How to take the quiz field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Shown beside a drawing of the hub's Find My HRT Match button. Leave blank to hide both.
+   * - **API ID Path**: quiz_preview.default.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Background field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Transparent
+   * - **API ID Path**: quiz_preview.default.primary.background
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  background: prismic.SelectField<
+    | "Transparent"
+    | "White"
+    | "Cream"
+    | "Pink"
+    | "Blue"
+    | "Yellow"
+    | "Lavender"
+    | "Raspberry"
+    | "Navy",
+    "filled"
+  >;
+
+  /**
+   * Space above field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: quiz_preview.default.primary.space_above
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_above: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Space below field in *Quiz preview → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: quiz_preview.default.primary.space_below
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_below: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Default variation for Quiz preview Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QuizPreviewSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<QuizPreviewSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Quiz preview*
+ */
+type QuizPreviewSliceVariation = QuizPreviewSliceDefault;
+
+/**
+ * Quiz preview Shared Slice
+ *
+ * - **API ID**: `quiz_preview`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QuizPreviewSlice = prismic.SharedSlice<
+  "quiz_preview",
+  QuizPreviewSliceVariation
 >;
 
 /**
@@ -5028,6 +5451,7 @@ export interface QuoteSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -5209,6 +5633,7 @@ export interface RibbonSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -5337,6 +5762,7 @@ export interface RibbonSliceTipPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -5545,6 +5971,7 @@ export interface SideBySideSliceImagePrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -5702,6 +6129,7 @@ export interface SideBySideSliceVideoPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -5859,6 +6287,7 @@ export interface SideBySideSliceQuotePrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -6017,6 +6446,7 @@ export interface SideBySideSliceClinicPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -6070,13 +6500,172 @@ export type SideBySideSliceClinic = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *Side by side → Email form → Primary*
+ */
+export interface SideBySideSliceFormPrimary {
+  /**
+   * Eyebrow field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: side_by_side.form.primary.small_heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  small_heading: prismic.RichTextField;
+
+  /**
+   * Heading (H2) field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Free, Side-by-Side Comparison Chart
+   * - **API ID Path**: side_by_side.form.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Content field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: The writing beside the form. Note on a whole paragraph is the tint box.
+   * - **API ID Path**: side_by_side.form.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Buttons field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: side_by_side.form.primary.button
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button: prismic.Repeatable<
+    prismic.LinkField<
+      string,
+      string,
+      unknown,
+      prismic.FieldState,
+      "Solid" | "Ghost"
+    >
+  >;
+
+  /**
+   * Form title field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get the Price Comparison Chart
+   * - **API ID Path**: side_by_side.form.primary.form_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  form_title: prismic.KeyTextField;
+
+  /**
+   * Line under the form title field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Straight to your inbox. Free.
+   * - **API ID Path**: side_by_side.form.primary.form_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  form_text: prismic.KeyTextField;
+
+  /**
+   * Side field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: Media right puts the form on the right.
+   * - **Default Value**: Media right
+   * - **API ID Path**: side_by_side.form.primary.side
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  side: prismic.SelectField<"Media left" | "Media right", "filled">;
+
+  /**
+   * Media position field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: Center lines the form up with the middle of the writing. Top lines it up with the first line. Sticky keeps it in view while long writing scrolls.
+   * - **Default Value**: Center
+   * - **API ID Path**: side_by_side.form.primary.media_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_position: prismic.SelectField<"Center" | "Top" | "Sticky", "filled">;
+
+  /**
+   * Background field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Transparent
+   * - **API ID Path**: side_by_side.form.primary.background
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  background: prismic.SelectField<
+    | "Transparent"
+    | "White"
+    | "Cream"
+    | "Pink"
+    | "Blue"
+    | "Yellow"
+    | "Lavender"
+    | "Raspberry"
+    | "Navy",
+    "filled"
+  >;
+
+  /**
+   * Space above field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: side_by_side.form.primary.space_above
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_above: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Space below field in *Side by side → Email form → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: side_by_side.form.primary.space_below
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  space_below: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Email form variation for Side by side Slice
+ *
+ * - **API ID**: `form`
+ * - **Description**: Email form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SideBySideSliceForm = prismic.SharedSliceVariation<
+  "form",
+  Simplify<SideBySideSliceFormPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *Side by side*
  */
 type SideBySideSliceVariation =
   | SideBySideSliceImage
   | SideBySideSliceVideo
   | SideBySideSliceQuote
-  | SideBySideSliceClinic;
+  | SideBySideSliceClinic
+  | SideBySideSliceForm;
 
 /**
  * Side by side Shared Slice
@@ -6200,6 +6789,7 @@ export interface StartHereSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -6335,6 +6925,7 @@ export interface TextSliceDefaultPrimary {
    */
   background: prismic.SelectField<
     | "Transparent"
+    | "White"
     | "Cream"
     | "Pink"
     | "Blue"
@@ -6507,6 +7098,11 @@ declare module "@prismicio/client" {
       HeroSliceBrands,
       HeroSliceProvider,
       HeroSliceCentered,
+      IconCardsSlice,
+      IconCardsSliceDefaultPrimaryCardsItem,
+      IconCardsSliceDefaultPrimary,
+      IconCardsSliceVariation,
+      IconCardsSliceDefault,
       PhotoGallerySlice,
       PhotoGallerySliceDefaultPrimaryPhotosItem,
       PhotoGallerySliceDefaultPrimary,
@@ -6532,6 +7128,11 @@ declare module "@prismicio/client" {
       ProsConsSliceDefaultPrimary,
       ProsConsSliceVariation,
       ProsConsSliceDefault,
+      QuizPreviewSlice,
+      QuizPreviewSliceDefaultPrimaryQuestionsItem,
+      QuizPreviewSliceDefaultPrimary,
+      QuizPreviewSliceVariation,
+      QuizPreviewSliceDefault,
       QuoteSlice,
       QuoteSliceDefaultPrimary,
       QuoteSliceVariation,
@@ -6547,11 +7148,13 @@ declare module "@prismicio/client" {
       SideBySideSliceVideoPrimary,
       SideBySideSliceQuotePrimary,
       SideBySideSliceClinicPrimary,
+      SideBySideSliceFormPrimary,
       SideBySideSliceVariation,
       SideBySideSliceImage,
       SideBySideSliceVideo,
       SideBySideSliceQuote,
       SideBySideSliceClinic,
+      SideBySideSliceForm,
       StartHereSlice,
       StartHereSliceDefaultPrimaryCardsItem,
       StartHereSliceDefaultPrimary,

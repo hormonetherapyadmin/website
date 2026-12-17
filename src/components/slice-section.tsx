@@ -12,6 +12,7 @@ import { RichText } from "@/components/rich-text";
 
 export const SECTION_BACKGROUNDS = [
   "Transparent",
+  "White",
   "Cream",
   "Pink",
   "Blue",
@@ -95,6 +96,7 @@ function gapAfter(below: SectionSpacing, above: SectionSpacing | null) {
 /** Transparent paints nothing, so the page shows through. */
 export const sectionBackgroundClass: Record<SectionBackground, string> = {
   Transparent: "",
+  White: "bg-paper",
   Cream: "bg-background",
   Pink: "bg-card-1",
   Blue: "bg-card-2",
@@ -110,6 +112,7 @@ export const sectionBackgroundClass: Record<SectionBackground, string> = {
  */
 const kickerColorClass: Record<SectionBackground, string> = {
   Transparent: "[--section-kicker:var(--color-accent)]",
+  White: "[--section-kicker:var(--color-accent)]",
   Cream: "[--section-kicker:var(--color-accent)]",
   Pink: "[--section-kicker:var(--color-accent)]",
   Blue: "[--section-kicker:var(--color-accent)]",

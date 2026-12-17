@@ -59,6 +59,10 @@
   --ribbon-wave: var(--color-background);
 }
 
+.box[data-behind="White"] {
+  --ribbon-wave: var(--color-paper);
+}
+
 .box[data-behind="Pink"] {
   --ribbon-wave: var(--color-card-1);
 }

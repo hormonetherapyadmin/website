@@ -1,0 +1,190 @@
+/*
+  The microsite question grid. The first question spans the row on
+  navy. The others are white cards with a thin border, two across. The
+  answers sit side by side once the card is wide enough.
+*/
+
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.questions li {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.35rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+
+.questions li:first-child {
+  grid-column: 1 / -1;
+  border-color: transparent;
+  background: var(--color-panel);
+  color: var(--color-panel-text);
+}
+
+@media (min-width: 961px) {
+  .questions li:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .questions li:first-child .choices {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.number {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  font-style: italic;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+
+.questions li:first-child .number {
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  color: var(--color-panel-accent);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--color-tint);
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.questions li:first-child .title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  color: var(--color-paper);
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.choice {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-paper));
+  line-height: 1.4;
+}
+
+.choice strong {
+  font-size: 1rem;
+}
+
+.choiceTag {
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.choiceText {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+
+.or {
+  justify-self: center;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.questions li:first-child .choice {
+  background: color-mix(in srgb, var(--color-panel-text) 9%, transparent);
+}
+
+.questions li:first-child .choice strong {
+  color: var(--color-paper);
+}
+
+.questions li:first-child .choiceTag {
+  color: var(--color-panel-accent);
+}
+
+.questions li:first-child .choiceText,
+.questions li:first-child .or {
+  color: color-mix(in srgb, var(--color-panel-text) 78%, transparent);
+}
+
+@container (min-width: 22rem) {
+  .choices[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .or {
+    align-self: center;
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: start;
+}
+
+.stepsText {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

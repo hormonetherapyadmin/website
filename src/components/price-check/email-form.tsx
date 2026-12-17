@@ -26,12 +26,13 @@ function trackSignup(result: string) {
  * not sent to analytics. The confirmation email still has to include
  * the chart URL before this promise is fulfilled.
  */
-export function ChartEmailForm({ id }: { id: string }) {
+export function ChartEmailForm({ id }: { id?: string }) {
   const reactId = useId();
-  const inputId = `${id}-email`;
-  const errorId = `${id}-error`;
-  const consentId = `${id}-consent`;
-  const statusId = `${id}-status`;
+  const base = id ?? `chart${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const inputId = `${base}-email`;
+  const errorId = `${base}-error`;
+  const consentId = `${base}-consent`;
+  const statusId = `${base}-status`;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");

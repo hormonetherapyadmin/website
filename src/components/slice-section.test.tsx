@@ -56,6 +56,15 @@ describe("sliceLayout", () => {
 });
 
 describe("SliceSection", () => {
+  it("paints White with the paper color and the raspberry eyebrow", () => {
+    const html = renderToStaticMarkup(
+      <SliceSection section={fields({ background: "White" })} />,
+    );
+
+    expect(html).toContain("bg-paper");
+    expect(html).toContain("[--section-kicker:var(--color-accent)]");
+  });
+
   it("uses medium space above and no header when the fields are empty", () => {
     const html = renderToStaticMarkup(
       <SliceSection section={{}}>

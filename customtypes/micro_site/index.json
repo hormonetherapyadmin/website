@@ -56,6 +56,12 @@
             },
             "photo_gallery": {
               "type": "SharedSlice"
+            },
+            "quiz_preview": {
+              "type": "SharedSlice"
+            },
+            "icon_cards": {
+              "type": "SharedSlice"
             }
           }
         },

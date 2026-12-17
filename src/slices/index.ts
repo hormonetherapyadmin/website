@@ -9,9 +9,11 @@ import Divider from "./divider";
 import Faq from "./Faq";
 import FullWidthImage from "./FullWidthImage";
 import Hero from "./hero";
+import IconCards from "./IconCards";
 import PhotoGallery from "./PhotoGallery";
 import Posts from "./posts";
 import ProsAndCons from "./ProsAndCons";
+import QuizPreview from "./QuizPreview";
 import Quote from "./quote";
 import Ribbon from "./Ribbon";
 import SideBySide from "./side_by_side";
@@ -28,9 +30,11 @@ export const components = {
   faq: Faq,
   full_width_image: FullWidthImage,
   hero: Hero,
+  icon_cards: IconCards,
   photo_gallery: PhotoGallery,
   posts: Posts,
   pros_cons: ProsAndCons,
+  quiz_preview: QuizPreview,
   quote: Quote,
   ribbon: Ribbon,
   side_by_side: SideBySide,

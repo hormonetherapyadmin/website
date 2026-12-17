@@ -29,6 +29,7 @@ import {
   storyLinkRel,
   visitLinkProps,
 } from "@/lib/affiliate-link";
+import { ChartEmailForm } from "@/components/price-check/email-form";
 import { ProductCard } from "@/slices/BrandPromo";
 import styles from "./side-by-side.module.css";
 
@@ -39,6 +40,7 @@ export const SIDE_BY_SIDE_VARIATIONS = [
   "video",
   "quote",
   "clinic",
+  "form",
 ] as const;
 
 export type SideBySideVariation = (typeof SIDE_BY_SIDE_VARIATIONS)[number];
@@ -93,6 +95,8 @@ type SideBySidePrimary = Partial<SliceSectionFields> & {
   clinic?: LinkField | null;
   /** Quote is the logo and her words. Card is the product photo and price. */
   style?: string | null;
+  form_title?: string | null;
+  form_text?: string | null;
 };
 
 function choice<T extends string>(
@@ -301,9 +305,28 @@ function ClinicCard({ clinic }: { clinic: SideClinic }) {
   );
 }
 
+function FormCard({
+  title,
+  text,
+}: {
+  title?: string | null;
+  text?: string | null;
+}) {
+  return (
+    <div className={styles.formCard}>
+      {title?.trim() ? (
+        <p className={styles.formTitle}>{title.trim()}</p>
+      ) : null}
+      {text?.trim() ? <p className={styles.formText}>{text.trim()}</p> : null}
+      <ChartEmailForm />
+    </div>
+  );
+}
+
 /**
- * Writing on one side and media on the other. Image, video, quote, and
- * clinic are the media. Side puts the media on the left or the right.
+ * Writing on one side and media on the other. Image, video, quote,
+ * clinic, and the chart email form are the media. Side puts the media
+ * on the left or the right.
  */
 export function SideBySide({
   variation,
@@ -327,7 +350,11 @@ export function SideBySide({
   tokens?: "preview" | "public";
 }) {
   const layout = choice(variation, SIDE_BY_SIDE_VARIATIONS, "image");
-  const side = choice(primary.side, SIDES, "Media left");
+  const side = choice(
+    primary.side,
+    SIDES,
+    layout === "form" ? "Media right" : "Media left",
+  );
   const position = choice(primary.media_position, MEDIA_POSITIONS, "Center");
   const heading = primary.heading;
   const slug = sectionAnchor(heading ? asText(heading) : "");
@@ -343,7 +370,9 @@ export function SideBySide({
   const showStatement = layout === "image" && isFilled.richText(primary.quote);
   const showClinic = layout === "clinic" && Boolean(clinic?.name);
   const clinicStyle = showClinic ? sideBySideStyle(primary.style) : undefined;
-  const hasMedia = showImage || showVideo || showQuote || showClinic;
+  const showForm = layout === "form";
+  const hasMedia =
+    showImage || showVideo || showQuote || showClinic || showForm;
   const showHead =
     isFilled.richText(primary.small_heading) || isFilled.richText(heading);
 
@@ -425,6 +454,9 @@ export function SideBySide({
         ) : null}
         {showClinic && clinic && clinicStyle !== "card" ? (
           <ClinicCard clinic={clinic} />
+        ) : null}
+        {showForm ? (
+          <FormCard title={primary.form_title} text={primary.form_text} />
         ) : null}
       </div>
     </SliceSection>

@@ -156,6 +156,9 @@ color token:
 - Transparent, the default. It paints nothing. Space above and Space
   below are still padding, and the page, which is cream, shows through
   them
+- White (`paper`). A white band on the cream page, such as the
+  microsite's question and cost sections. Ribbon's box color has no
+  White
 - Cream, the page color (`background`). It paints that color. A cream
   slice between two other colors is a cream band
 - Pink (`card-1`)
@@ -166,7 +169,7 @@ color token:
 - Navy, the quote band (`panel`)
 
 The four pastels are the Start here card colors. Raspberry and Navy use
-light text. The eyebrow is raspberry on Transparent, Cream, and
+light text. The eyebrow is raspberry on Transparent, White, Cream, and
 the pastels,
 light blue (`card-2`) on Raspberry, and pink (`panel-accent`) on Navy.
 A rule drawn on the band, such as the line above a post row or between
@@ -1150,7 +1153,7 @@ medical advice."
 One writing field. Content, id `text`, keeps the content toolbar.
 There is no `intro` field. Field order is in Field order, above.
 
-One slice, four variations, in `src/slices/side_by_side`. The homepage
+One slice, five variations, in `src/slices/side_by_side`. The homepage
 story is the Image variation with the media on the left. Eyebrow,
 Heading (H2), and Content sit in the writing column, beside the media.
 On the Image variation the optional Quote is the large line after
@@ -1177,10 +1180,11 @@ narrow screen the media stacks above the writing and never sticks.
 | Video | `video` | Video, a YouTube or Vimeo embed, and Caption |
 | Quote | `quote` | Quote, and Attribution under it |
 | Clinic | `clinic` | A clinic. Style chooses the panel. Quote, the default, is the logo, her words, and a visit link. Card is the product photo and price. |
+| Email form | `form` | The price chart email form in a white card, with Form title and Line under the form title above it. Side defaults to Media right. |
 
-The field list below follows the Image variation. Video, Quote, and Clinic put
-their own media where Field order says, and Side and Media position
-stay at the end on every variation.
+The field list below follows the Image variation. Video, Quote, Clinic,
+and Email form put their own media where Field order says, and Side
+and Media position stay at the end on every variation.
 
 | Label | Id | Kind | Variations |
 | --- | --- | --- | --- |
@@ -1197,7 +1201,9 @@ stay at the end on every variation.
 | Attribution | `attribution` | Text | Quote |
 | Clinic | `clinic` | Content relationship to Provider | Clinic |
 | Style | `style` | Select: Quote, Card. Default Quote | Clinic |
-| Side | `side` | Select: Media left, Media right. Default Media left | All |
+| Form title | `form_title` | Text | Email form |
+| Line under the form title | `form_text` | Text | Email form |
+| Side | `side` | Select: Media left, Media right. Default Media left, Media right on Email form | All |
 | Media position | `media_position` | Select: Center, Top, Sticky. Default Center | All |
 
 On the Clinic variation, Style chooses the media. Quote, the default, is
@@ -1222,12 +1228,88 @@ words as a label on the lower left of the picture. Off centers the same
 words under the photo. A blank Caption hides the line. Video captions
 stay on the video.
 
+Email form is the microsite chart signup. Its fields are Eyebrow,
+Heading (H2), Content, Buttons, Form title, Line under the form title,
+then Side, Media position, Background, Space above, Space below. The
+form itself is not a field: the email box, the "Email me the chart"
+button, and the consent line are fixed, and a signup is tagged
+`price-check` on the EmailOctopus list wherever the slice sits. A
+blank title or line is hidden and the form still shows. A blank Side
+is Media right. Two forms on one page get their own field ids.
+
 On the Image variation, Quote is optional. A filled Quote is the large
 line in the writing column, after Content and before Buttons, with no
 box and no attribution. The test kits page puts Peggy's photo on the
 left and "From “I think something is wrong” to “Here is the evidence of
 my hormonal shift.”" after the writing. On the Quote variation, Quote
 is still the boxed sentence on the media side.
+
+### Quiz preview
+
+The five quiz questions from the microsite, in `src/slices/QuizPreview`.
+Each question shows its two answers side by side. The first question
+is a large navy card across the row. The rest are white cards with a
+thin border, two across, one across at 640 pixels. The section header
+is centered.
+
+Page Builder order: Eyebrow, Heading (H2), Content, Questions, How to
+take the quiz, Background, Space above, Space below.
+
+| Label | Id | Kind | Required |
+| --- | --- | --- | --- |
+| Questions | `questions` | Repeatable group | No |
+| How to take the quiz | `text` | Rich text: paragraphs, bold, italic, links | No |
+
+Each question:
+
+| Label | Id | Kind | Example |
+| --- | --- | --- | --- |
+| Question | `question` | Heading rich text | Ideal Monthly Budget |
+| Icon | `icon` | Select, the Icon list below | Wallet |
+| Option A | `option_a` | Text | Lower Monthly Cost |
+| Line under Option A | `option_a_text` | Text | Focus on budget-friendly self-pay plans… |
+| Option B | `option_b` | Text | Flexible / All-Inclusive |
+| Line under Option B | `option_b_text` | Text | Willing to invest more… |
+
+The number is the question's place in the list. The labels "Option A"
+and "Option B" are part of the design. A question with no words is
+hidden. A blank answer is hidden, and the "or" between them goes with
+it. The first question shows no icon. A question is an `h3` under a
+Heading (H2) and an `h2` without one.
+
+How to take the quiz sits under the questions, beside a drawing of
+the hub's address bar and its Find My HRT Match button. The drawing is
+hidden from screen readers. A blank field hides both. Bold
+`HormoneTherapyHub.com` there; do not link it.
+
+### Icon cards
+
+White cards, each with an icon, a heading, and a sentence, in
+`src/slices/IconCards`. The microsite cost cards and the Today vs. Five
+Years cards use it.
+
+Page Builder order: Eyebrow, Heading (H2), Content, Cards, Background,
+Space above, Space below.
+
+Each card:
+
+| Label | Id | Kind | Example |
+| --- | --- | --- | --- |
+| Icon | `icon` | Select, the Icon list below | Brain |
+| Heading | `heading` | Heading rich text | Work & Focus |
+| Sentence | `text` | Heading rich text | Restless nights, brain fog… |
+| Navy card | `navy` | Boolean. Default White | On for Over-the-Counter Supplements |
+
+Two or four cards sit two across. Any other count is three across.
+Under 960 pixels every row is two across, and at 640 pixels one. A
+card with no heading and no sentence is hidden. A blank Icon draws no
+icon. A card heading is an `h3` under a Heading (H2) and an `h2`
+without one. A navy card keeps its color on any band.
+
+The Icon choices on Quiz preview and Icon cards are one list: Wallet,
+Lab test, Sparkles, Video call, Heart, Brain, Money, Medicine,
+Clothes, Fan, Smile, Sun, and Calendar. The drawings are in
+`src/components/card-icon.tsx`.
 
 ## Provider, Offer, and Callout
 
@@ -1761,8 +1843,8 @@ page uses the real address, and the Wix address redirects to it.
 The slice zone accepts every shared slice: Hero, Start here, Posts,
 Clinic comparison, Quote, Side by side, Divider, Boxes, Brand promo,
 Ribbon, Text, Clinic facts, Pros and cons, FAQ, Buttons, Full width
-image, and Photo gallery. A slice added to the library later is
-connected to Page too.
+image, Photo gallery, Quiz preview, and Icon cards. A slice added to
+the library later is connected to Page and Micro Site too.
 
 | Label | Id | Kind | Required | Notes |
 | --- | --- | --- | --- | --- |
