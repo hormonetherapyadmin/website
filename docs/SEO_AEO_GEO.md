@@ -206,7 +206,8 @@ not stored in Prismic, and it also links Home. When indexing is on,
 
 `/blog-feed.xml` is the RSS feed at the old Wix address. It lists the
 20 newest published Posts still set to Index. A newly published post
-becomes the first item after the Prismic webhook refreshes the cache.
+becomes the first item after the Prismic webhook refreshes the cache,
+provided its Published date is the newest.
 Each item links to that post. The summary is the subtitle, or the meta
 description when the subtitle is empty. The story is not in the feed.
 Posts set to No index are left out. The root layout points at the feed

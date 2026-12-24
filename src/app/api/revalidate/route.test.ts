@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { POST } from "./route";
 
-vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
+vi.mock("next/cache", () => ({
+  revalidateTag: vi.fn(),
+  revalidatePath: vi.fn(),
+}));
 
 function webhookRequest(body: string) {
   return new Request("http://localhost/api/revalidate", {
@@ -18,10 +21,11 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.mocked(revalidateTag).mockClear();
+  vi.mocked(revalidatePath).mockClear();
 });
 
 describe("POST /api/revalidate", () => {
-  it("expires the prismic cache tag when the secret matches", async () => {
+  it("expires the prismic cache and refreshes cached pages when the secret matches", async () => {
     const response = await POST(
       webhookRequest(
         JSON.stringify({ type: "api-update", secret: "test-secret" }),
@@ -30,6 +34,9 @@ describe("POST /api/revalidate", () => {
 
     expect(response.status).toBe(200);
     expect(revalidateTag).toHaveBeenCalledWith("prismic", { expire: 0 });
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+    expect(revalidatePath).toHaveBeenCalledWith("/sitemap.xml");
+    expect(revalidatePath).toHaveBeenCalledWith("/blog-feed.xml");
   });
 
   it("rejects a wrong secret", async () => {
@@ -39,6 +46,7 @@ describe("POST /api/revalidate", () => {
 
     expect(response.status).toBe(401);
     expect(revalidateTag).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("rejects a payload without a secret", async () => {
@@ -48,6 +56,7 @@ describe("POST /api/revalidate", () => {
 
     expect(response.status).toBe(401);
     expect(revalidateTag).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("rejects a body that is not JSON", async () => {
@@ -55,6 +64,7 @@ describe("POST /api/revalidate", () => {
 
     expect(response.status).toBe(401);
     expect(revalidateTag).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("fails loudly when the server has no secret configured", async () => {

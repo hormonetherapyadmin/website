@@ -972,8 +972,11 @@ already set there.
 -   Every page is pre-rendered at build time.
 -   Prismic fetches are cached and tagged `prismic`.
 -   On publish, a Prismic webhook calls `POST /api/revalidate`, which
-    checks the shared secret and expires the `prismic` tag. Edits are
-    live on the next request, without a rebuild.
+    checks the shared secret, expires the `prismic` tag, and
+    revalidates the root layout plus `/sitemap.xml` and
+    `/blog-feed.xml`. Edits are live on the next request, without a
+    rebuild. Tag expiry alone left `/sitemap.xml` on the last
+    Production build.
 -   New documents render on first request and are then cached.
 -   Posts are pre-rendered through `generateStaticParams`. A Page
     (`/<uid>`) still renders per request, because the Posts grid reads
@@ -1052,9 +1055,9 @@ already set there.
     chains, duplicate From paths, or a From path that is also a live
     page. A failed production build leaves the previous Production
     deployment live.
--   `POST /api/revalidate` only expires the Prismic cache. It does not
-    start a deployment. A Redirect document change is live after the
-    next Production deployment.
+-   `POST /api/revalidate` expires the Prismic cache and revalidates
+    cached pages. It does not start a deployment. A Redirect document
+    change is live after the next Production deployment.
 
 ### Indexing control
 
