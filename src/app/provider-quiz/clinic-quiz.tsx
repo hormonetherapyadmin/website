@@ -812,6 +812,12 @@ function Results({
         <h1 ref={headingRef} tabIndex={-1} className={styles.heading}>
           Clinics that fit
         </h1>
+        <button type="button" className={styles.restart} onClick={onRestart}>
+          <span aria-hidden="true">
+            <HugeiconsIcon icon={RefreshIcon} size={18} strokeWidth={1.75} />
+          </span>
+          Retake quiz
+        </button>
       </div>
       <p className={styles.lede}>
         Based on what you told me, I’d start with the best match. This is my
@@ -859,12 +865,6 @@ function Results({
       )}
       <hr className={styles.resultsRule} />
       <div className={styles.resultsLinks}>
-        <button type="button" className={styles.restart} onClick={onRestart}>
-          <span aria-hidden="true">
-            <HugeiconsIcon icon={RefreshIcon} size={18} strokeWidth={1.75} />
-          </span>
-          Retake quiz
-        </button>
         <Link href={PRICE_COMPARISON_PATH}>
           Compare all 12 providers side by side
         </Link>
