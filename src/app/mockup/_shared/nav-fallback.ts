@@ -1,6 +1,6 @@
 import { CLINICS } from "./clinics";
 import type { FooterColumn, NavItem, NavLink } from "@/lib/navigation";
-import { QUIZ_PATH } from "@/lib/site";
+import { HUB_MATCH_BUTTON, QUIZ_PATH } from "@/lib/site";
 
 /*
   Design stand-in used until a Navigation document is published.
@@ -44,7 +44,7 @@ const COMPARE_LINKS: NavLink[] = [
 ];
 
 export const FALLBACK_HEADER_BUTTON: NavLink = {
-  label: "Find your clinic",
+  label: HUB_MATCH_BUTTON,
   href: QUIZ_PATH,
 };
 

@@ -10,6 +10,7 @@ import prismicConfig from "../prismic.config.json";
 export const repositoryName = prismicConfig.repositoryName;
 
 const routes: Route[] = prismicConfig.routes;
+const priceCheckRoutes: Route[] = [{ type: "micro_site", path: "/" }];
 
 // Production caches every Prismic response until the publish webhook
 // expires the "prismic" tag. Local development does not: the webhook
@@ -29,7 +30,10 @@ export function createClient(
 ) {
   const accessToken = getPrismicAccessToken();
   const client = baseCreateClient(repositoryName, {
-    routes,
+    routes:
+      process.env.NEXT_PUBLIC_SITE === "price-check"
+        ? priceCheckRoutes
+        : routes,
     fetchOptions,
     ...(accessToken ? { accessToken } : {}),
     ...config,

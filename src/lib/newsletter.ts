@@ -1,9 +1,10 @@
 /**
  * Sources the newsletter route will tag. `provider-quiz` is the clinic
- * quiz. The trusted-providers signup is a later slice. Add its source
- * here when that slice is built, and post to the same route.
+ * quiz. `price-check` is the menopausepricecheck.com chart form. The
+ * trusted-providers signup is a later slice. Add its source here when
+ * that slice is built, and post to the same route.
  */
-export const NEWSLETTER_SOURCES = ["provider-quiz"] as const;
+export const NEWSLETTER_SOURCES = ["provider-quiz", "price-check"] as const;
 
 export type NewsletterSource = (typeof NEWSLETTER_SOURCES)[number];
 

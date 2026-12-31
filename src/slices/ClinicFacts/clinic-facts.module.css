@@ -93,6 +93,10 @@
   color: var(--color-text);
 }
 
+.callout[data-background="White"] {
+  --callout-band: var(--color-paper);
+}
+
 .callout[data-background="Pink"] {
   --callout-band: var(--color-card-1);
 }

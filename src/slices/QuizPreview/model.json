@@ -1,0 +1,157 @@
+{
+  "id": "quiz_preview",
+  "name": "Quiz preview",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "small_heading": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Eyebrow",
+            "labels": ["superscript"],
+            "single": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "heading": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Heading (H2)",
+            "labels": ["superscript"],
+            "placeholder": "Want to Skip the Hours of Research?",
+            "single": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Content",
+            "labels": ["superscript"],
+            "single": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "questions": {
+          "config": {
+            "fields": {
+              "question": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Question",
+                  "labels": ["superscript"],
+                  "placeholder": "Ideal Monthly Budget",
+                  "single": "paragraph,strong,em,hyperlink"
+                },
+                "type": "StructuredText"
+              },
+              "icon": {
+                "config": {
+                  "label": "Icon",
+                  "options": [
+                    "Wallet",
+                    "Lab test",
+                    "Sparkles",
+                    "Video call",
+                    "Heart",
+                    "Brain",
+                    "Money",
+                    "Medicine",
+                    "Clothes",
+                    "Fan",
+                    "Smile",
+                    "Sun",
+                    "Calendar"
+                  ],
+                  "placeholder": "The first question is the large card and shows no icon."
+                },
+                "type": "Select"
+              },
+              "option_a": {
+                "config": {
+                  "label": "Option A",
+                  "placeholder": "Lower Monthly Cost"
+                },
+                "type": "Text"
+              },
+              "option_a_text": {
+                "config": {
+                  "label": "Line under Option A",
+                  "placeholder": "Focus on budget-friendly self-pay plans or lower monthly ranges."
+                },
+                "type": "Text"
+              },
+              "option_b": {
+                "config": {
+                  "label": "Option B",
+                  "placeholder": "Flexible / All-Inclusive"
+                },
+                "type": "Text"
+              },
+              "option_b_text": {
+                "config": {
+                  "label": "Line under Option B",
+                  "placeholder": "Willing to invest more for broader support or bundled care options."
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Questions"
+          },
+          "type": "Group"
+        },
+        "text": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "How to take the quiz",
+            "labels": ["superscript"],
+            "multi": "paragraph,strong,em,hyperlink",
+            "placeholder": "Shown beside a drawing of the hub's Find My HRT Match button. Leave blank to hide both."
+          },
+          "type": "StructuredText"
+        },
+        "background": {
+          "config": {
+            "default_value": "Transparent",
+            "label": "Background",
+            "options": [
+              "Transparent",
+              "White",
+              "Cream",
+              "Pink",
+              "Blue",
+              "Yellow",
+              "Lavender",
+              "Raspberry",
+              "Navy"
+            ]
+          },
+          "type": "Select"
+        },
+        "space_above": {
+          "config": {
+            "default_value": "Medium",
+            "label": "Space above",
+            "options": ["None", "Small", "Medium", "Large"]
+          },
+          "type": "Select"
+        },
+        "space_below": {
+          "config": {
+            "default_value": "None",
+            "label": "Space below",
+            "options": ["None", "Small", "Medium", "Large"]
+          },
+          "type": "Select"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -47,7 +47,8 @@
   align-items: start;
 }
 
-.grid[data-position="sticky"] :is(.figure, .pull, .clinic, .productSlot) {
+.grid[data-position="sticky"]
+  :is(.figure, .pull, .clinic, .productSlot, .formCard) {
   position: sticky;
   top: 2rem;
 }
@@ -55,8 +56,33 @@
 .figure,
 .pull,
 .clinic,
-.productSlot {
+.productSlot,
+.formCard {
   grid-area: media;
+}
+
+/* The chart email form. White on every band, the same as the microsite. */
+.formCard {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 1.5rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+  box-shadow: 0 28px 60px -34px
+    color-mix(in srgb, var(--color-panel) 70%, transparent);
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.formText {
+  margin: 0.4rem 0 0;
+  color: var(--color-accent);
+  font-weight: 650;
 }
 
 .productSlot {
@@ -283,7 +309,7 @@
       "copy";
   }
 
-  .grid[data-position] :is(.figure, .pull, .clinic, .productSlot) {
+  .grid[data-position] :is(.figure, .pull, .clinic, .productSlot, .formCard) {
     position: relative;
     top: auto;
   }

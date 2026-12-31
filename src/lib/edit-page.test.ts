@@ -1,10 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   addressWithoutEditFlag,
   editTarget,
   prismicEditorHref,
 } from "./edit-page";
 import { repositoryName } from "@/prismicio";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("edit target", () => {
   it("maps the homepage, a post, a page, and the quiz", () => {
@@ -23,6 +27,11 @@ describe("edit target", () => {
       kind: "single",
       type: "quiz",
     });
+  });
+
+  it("maps the price-check homepage to the Micro Site document", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE", "price-check");
+    expect(editTarget("/")).toEqual({ kind: "single", type: "micro_site" });
   });
 
   it("ignores a query string, a trailing slash, and routes the app owns", () => {

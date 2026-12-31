@@ -1,14 +1,47 @@
-// Canonical origin of the live site. Canonicals always use this, even on
-// deploy previews.
-export const SITE_URL = "https://www.hormonetherapyhub.com";
+/**
+ * The price-check Vercel project sets this. The hub project leaves it
+ * unset. Both builds come from this repo.
+ */
+export function isPriceCheckSite(): boolean {
+  return process.env.NEXT_PUBLIC_SITE === "price-check";
+}
 
-export const SITE_NAME = "Hormone Therapy Hub";
+const PRICE_CHECK = isPriceCheckSite();
+
+// Canonical origin of the site this build serves. Canonicals always use
+// this, even on deploy previews.
+export const SITE_URL = PRICE_CHECK
+  ? "https://menopausepricecheck.com"
+  : "https://www.hormonetherapyhub.com";
+
+export const SITE_NAME = PRICE_CHECK
+  ? "Menopause Price Check"
+  : "Hormone Therapy Hub";
+
+/** Plain-text name of the hub. The microsite prints it and does not link it. */
+export const HUB_DISPLAY_NAME = "HormoneTherapyHub.com";
+
+/** Upper-right button on the hub. The microsite tells people to click it. */
+export const HUB_MATCH_BUTTON = "Find My HRT Match";
 
 /**
  * Peggy's existing GA4 measurement ID. The other web stream,
  * G-BH971N6ZDY, is unused.
  */
 export const GA_MEASUREMENT_ID = "G-VK8P9CJBX2";
+
+/**
+ * Measurement ID for this build. The hub keeps `G-VK8P9CJBX2`. The
+ * price-check site loads a new stream in that same property, and only
+ * when `PRICE_CHECK_GA_MEASUREMENT_ID` is set. It does not send hub hits.
+ */
+export function googleAnalyticsId(): string | null {
+  if (isPriceCheckSite()) {
+    const id = process.env.PRICE_CHECK_GA_MEASUREMENT_ID?.trim();
+    return id || null;
+  }
+  return GA_MEASUREMENT_ID;
+}
 
 /** Designer lockups. Color on light pages, white on the dark footer. */
 export const BRAND_LOGO = {
@@ -53,6 +86,7 @@ export const QUIZ_PREVIOUS_PATH = "/find-your-clinic";
  * the blog index route exists; until then a Page can be `/blog`.
  * `slice-simulator` is the Page Builder thumbnail route.
  * `provider-quiz` is the clinic quiz. `find-your-clinic` is its old address.
+ * `price-check-lost` is the price-check 404 rewrite. It has no page.
  */
 export const APP_ROUTE_UIDS: ReadonlySet<string> = new Set([
   "search",
@@ -64,4 +98,5 @@ export const APP_ROUTE_UIDS: ReadonlySet<string> = new Set([
   "slice-simulator",
   "provider-quiz",
   "find-your-clinic",
+  "price-check-lost",
 ]);

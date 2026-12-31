@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   affiliateClickParams,
   applyAnswer,
+  completedAnswers,
   matchReasons,
   nextQuestion,
   previousQuestion,
@@ -62,6 +63,19 @@ describe("questions", () => {
     expect(applyAnswer({ budget: "guided" }, "budget", "yes")).toEqual({
       budget: "guided",
     });
+  });
+
+  it("accepts a finished answer set and rejects a partial one", () => {
+    const answers: QuizAnswers = {
+      budget: "under-50",
+      labs: "symptoms",
+      testosterone: "no",
+      visit: "messaging",
+      extras: "no",
+    };
+    expect(completedAnswers(answers)).toEqual(answers);
+    expect(completedAnswers({ ...answers, budget: "free" })).toBeNull();
+    expect(completedAnswers({ budget: "guided" })).toBeNull();
   });
 });
 

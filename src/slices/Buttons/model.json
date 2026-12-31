@@ -54,6 +54,7 @@
             "label": "Background",
             "options": [
               "Transparent",
+              "White",
               "Cream",
               "Pink",
               "Blue",

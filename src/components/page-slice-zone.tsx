@@ -19,6 +19,7 @@ import { Divider } from "@/slices/divider";
 import { Faq } from "@/slices/Faq";
 import { FullWidthImage } from "@/slices/FullWidthImage";
 import { Hero, type HeroSlice as HeroProps } from "@/slices/hero";
+import { IconCards } from "@/slices/IconCards";
 import { PhotoGallery, galleryShots, pairShots } from "@/slices/PhotoGallery";
 import {
   featuredPostHref,
@@ -27,6 +28,7 @@ import {
   type PostCardData,
 } from "@/slices/posts";
 import { ProsAndCons } from "@/slices/ProsAndCons";
+import { QuizPreview } from "@/slices/QuizPreview";
 import { Quote } from "@/slices/quote";
 import { Ribbon } from "@/slices/Ribbon";
 import { SideBySide } from "@/slices/side_by_side";
@@ -42,11 +44,13 @@ import type {
   FaqSlice,
   FullWidthImageSlice,
   HeroSlice,
+  IconCardsSlice,
   PageDocumentDataSlicesSlice,
   PhotoGallerySlice,
   PostsSlice,
   ProsConsSlice,
   ProviderDocument,
+  QuizPreviewSlice,
   QuoteSlice,
   RibbonSlice,
   SideBySideSlice,
@@ -283,6 +287,14 @@ function ProsConsAdapter({ slice }: Props<ProsConsSlice>) {
   return <ProsAndCons primary={slice.primary} />;
 }
 
+function QuizPreviewAdapter({ slice }: Props<QuizPreviewSlice>) {
+  return <QuizPreview primary={slice.primary} />;
+}
+
+function IconCardsAdapter({ slice }: Props<IconCardsSlice>) {
+  return <IconCards primary={slice.primary} />;
+}
+
 function TextAdapter({ slice, context }: Props<TextSlice>) {
   return (
     <Text
@@ -334,6 +346,8 @@ const components = {
   brand_promo: BrandPromoAdapter,
   clinic_facts: ClinicFactsAdapter,
   pros_cons: ProsConsAdapter,
+  quiz_preview: QuizPreviewAdapter,
+  icon_cards: IconCardsAdapter,
   text: TextAdapter,
 };
 

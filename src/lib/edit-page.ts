@@ -1,9 +1,9 @@
 import { repositoryName } from "@/prismicio";
-import { APP_ROUTE_UIDS, QUIZ_PATH } from "@/lib/site";
+import { APP_ROUTE_UIDS, isPriceCheckSite, QUIZ_PATH } from "@/lib/site";
 
 /** A public path that belongs to one Prismic document. */
 export type EditTarget =
-  | { kind: "single"; type: "homepage" | "quiz" }
+  | { kind: "single"; type: "homepage" | "quiz" | "micro_site" }
   | { kind: "uid"; type: "page" | "post"; uid: string };
 
 /**
@@ -13,7 +13,12 @@ export type EditTarget =
 export function editTarget(path: string | null | undefined): EditTarget | null {
   const clean = normalizePath(path);
   if (!clean) return null;
-  if (clean === "/") return { kind: "single", type: "homepage" };
+  if (clean === "/") {
+    return {
+      kind: "single",
+      type: isPriceCheckSite() ? "micro_site" : "homepage",
+    };
+  }
   if (clean === QUIZ_PATH) return { kind: "single", type: "quiz" };
 
   if (clean.startsWith("/post/")) {

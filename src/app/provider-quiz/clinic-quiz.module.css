@@ -343,12 +343,15 @@
 .resultsHead {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem 1.5rem;
 }
 
 .resultsHead .heading {
   min-width: 0;
+}
+
+.resultsHead .restart {
+  margin-left: auto;
 }
 
 .restart {

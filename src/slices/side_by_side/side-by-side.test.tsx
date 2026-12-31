@@ -462,6 +462,37 @@ describe("SideBySide", () => {
     expect(markup).toContain("My HRT story");
     expect(markup).not.toContain("<iframe");
   });
+
+  it("puts the chart email form on the right with its title", () => {
+    const markup = renderToStaticMarkup(
+      <SideBySide
+        variation="form"
+        primary={{
+          ...section(),
+          text: content(rich("Enter your email below.")),
+          form_title: "Get the Price Comparison Chart",
+          form_text: "Straight to your inbox. Free.",
+        }}
+      />,
+    );
+    expect(markup).toContain('data-side="right"');
+    expect(markup).toContain('data-media="true"');
+    expect(markup).toContain("Get the Price Comparison Chart");
+    expect(markup).toContain("Straight to your inbox. Free.");
+    expect(markup).toContain('type="email"');
+    expect(markup).toContain("Email me the chart");
+  });
+
+  it("keeps the form when its title and line are blank", () => {
+    const markup = renderToStaticMarkup(
+      <SideBySide
+        variation="form"
+        primary={{ ...section(), side: "Media left" }}
+      />,
+    );
+    expect(markup).toContain('data-side="left"');
+    expect(markup).toContain('type="email"');
+  });
 });
 
 describe("Content tokens", () => {

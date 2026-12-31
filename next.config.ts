@@ -9,6 +9,10 @@ import { QUIZ_PATH, QUIZ_PREVIOUS_PATH } from "./src/lib/site";
 const nextConfig: NextConfig = {
   // Matches the live Wix URLs, which have no trailing slash.
   trailingSlash: false,
+  // A second local server can use another folder. Vercel leaves this unset.
+  ...(process.env.LOCAL_DIST_DIR
+    ? { distDir: process.env.LOCAL_DIST_DIR }
+    : {}),
 
   images: {
     remotePatterns: [

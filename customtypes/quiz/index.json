@@ -2,11 +2,43 @@
   "format": "custom",
   "id": "quiz",
   "json": {
+    "Intro": {
+      "intro_heading": {
+        "config": {
+          "label": "Heading",
+          "placeholder": "",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "intro_lede": {
+        "config": {
+          "label": "Opening message",
+          "placeholder": "",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "intro_note": {
+        "config": {
+          "label": "Name and email note",
+          "placeholder": "",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      }
+    },
     "Questions": {
       "budget": {
         "config": {
           "label": "Monthly budget question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "budget_note": {
+        "config": {
+          "label": "Note under the budget question",
           "single": "paragraph"
         },
         "type": "StructuredText"
@@ -14,7 +46,6 @@
       "labs": {
         "config": {
           "label": "Lab testing question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },
         "type": "StructuredText"
@@ -22,7 +53,6 @@
       "testosterone": {
         "config": {
           "label": "Testosterone question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },
         "type": "StructuredText"
@@ -30,7 +60,6 @@
       "visit": {
         "config": {
           "label": "Clinician visit question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },
         "type": "StructuredText"
@@ -38,7 +67,6 @@
       "extras": {
         "config": {
           "label": "Weight loss and longevity question",
-          "placeholder": "The question visitors read. Leave blank to keep the current wording. The answer choices stay the same.",
           "single": "paragraph"
         },
         "type": "StructuredText"

@@ -118,6 +118,7 @@
             "label": "Background",
             "options": [
               "Transparent",
+              "White",
               "Cream",
               "Pink",
               "Blue",
@@ -234,6 +235,7 @@
             "label": "Background",
             "options": [
               "Transparent",
+              "White",
               "Cream",
               "Pink",
               "Blue",
@@ -350,6 +352,7 @@
             "label": "Background",
             "options": [
               "Transparent",
+              "White",
               "Cream",
               "Pink",
               "Blue",
@@ -467,6 +470,7 @@
             "label": "Background",
             "options": [
               "Transparent",
+              "White",
               "Cream",
               "Pink",
               "Blue",
@@ -496,6 +500,121 @@
         }
       },
       "version": "initial"
+    },
+    {
+      "description": "Email form",
+      "docURL": "",
+      "id": "form",
+      "imageUrl": "",
+      "name": "Email form",
+      "primary": {
+        "small_heading": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Eyebrow",
+            "labels": ["superscript"],
+            "single": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "heading": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Heading (H2)",
+            "labels": ["superscript"],
+            "placeholder": "Free, Side-by-Side Comparison Chart",
+            "single": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Content",
+            "labels": ["highlight", "superscript", "signoff", "note"],
+            "multi": "heading2,heading3,heading4,paragraph,strong,em,hyperlink,list-item,o-list-item,image,embed",
+            "placeholder": "The writing beside the form. Note on a whole paragraph is the tint box."
+          },
+          "type": "StructuredText"
+        },
+        "button": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Buttons",
+            "repeat": true,
+            "variants": ["Solid", "Ghost"]
+          },
+          "type": "Link"
+        },
+        "form_title": {
+          "config": {
+            "label": "Form title",
+            "placeholder": "Get the Price Comparison Chart"
+          },
+          "type": "Text"
+        },
+        "form_text": {
+          "config": {
+            "label": "Line under the form title",
+            "placeholder": "Straight to your inbox. Free."
+          },
+          "type": "Text"
+        },
+        "side": {
+          "config": {
+            "default_value": "Media right",
+            "label": "Side",
+            "options": ["Media left", "Media right"],
+            "placeholder": "Media right puts the form on the right."
+          },
+          "type": "Select"
+        },
+        "media_position": {
+          "config": {
+            "default_value": "Center",
+            "label": "Media position",
+            "options": ["Center", "Top", "Sticky"],
+            "placeholder": "Center lines the form up with the middle of the writing. Top lines it up with the first line. Sticky keeps it in view while long writing scrolls."
+          },
+          "type": "Select"
+        },
+        "background": {
+          "config": {
+            "default_value": "Transparent",
+            "label": "Background",
+            "options": [
+              "Transparent",
+              "White",
+              "Cream",
+              "Pink",
+              "Blue",
+              "Yellow",
+              "Lavender",
+              "Raspberry",
+              "Navy"
+            ]
+          },
+          "type": "Select"
+        },
+        "space_above": {
+          "config": {
+            "default_value": "Medium",
+            "label": "Space above",
+            "options": ["None", "Small", "Medium", "Large"]
+          },
+          "type": "Select"
+        },
+        "space_below": {
+          "config": {
+            "default_value": "None",
+            "label": "Space below",
+            "options": ["None", "Small", "Medium", "Large"]
+          },
+          "type": "Select"
+        }
+      },
+      "version": ""
     }
   ]
 }

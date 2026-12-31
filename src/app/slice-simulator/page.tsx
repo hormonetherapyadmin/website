@@ -31,6 +31,8 @@ const PAGE_SLICES = new Set<string>([
   "brand_promo",
   "clinic_facts",
   "pros_cons",
+  "quiz_preview",
+  "icon_cards",
   "text",
 ]);
 

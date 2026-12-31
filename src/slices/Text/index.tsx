@@ -75,7 +75,7 @@ export function Text({
   const runs = writingRuns(primary.text);
   const titled = Boolean(asText(primary.heading ?? []).trim());
   const lead = centered && !titled && isLead(runs);
-  const onColor = !["Transparent", "Cream"].includes(
+  const onColor = !["Transparent", "White", "Cream"].includes(
     sectionBackground(primary.background),
   );
 

@@ -395,6 +395,21 @@ export function applyAnswer(
   return { ...answers, extras: optionId };
 }
 
+/** All five answers, or null when any choice is missing or unknown. */
+export function completedAnswers(value: unknown): QuizAnswers | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as Record<string, unknown>;
+  let answers: QuizAnswers = {};
+  for (const question of QUIZ_QUESTIONS) {
+    const option = record[question.id];
+    if (typeof option !== "string") return null;
+    const next = applyAnswer(answers, question.id, option);
+    if (next === answers) return null;
+    answers = next;
+  }
+  return answers;
+}
+
 function questionIndex(id: QuizQuestionId) {
   return QUIZ_QUESTIONS.findIndex((question) => question.id === id);
 }

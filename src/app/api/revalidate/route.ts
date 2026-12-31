@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getPrismicWebhookSecret } from "@/lib/env";
 
 // Called by the Prismic webhook on publish/unpublish. Prismic retries any
@@ -15,5 +15,11 @@ export async function POST(request: Request) {
   }
 
   revalidateTag("prismic", { expire: 0 });
+  // Tag expiry alone leaves prerendered routes such as /sitemap.xml on
+  // the last build. Refresh the cached layout and the metadata routes
+  // that read Prismic so the next request shows the published document.
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/blog-feed.xml");
   return Response.json({ revalidated: true });
 }
